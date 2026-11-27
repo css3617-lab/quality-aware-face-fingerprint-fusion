@@ -1,0 +1,73 @@
+scenario,method,EER,GAR_FAR0.1,Rank1,EER_std
+S1_baseline,Face only,17.19,53.65,75.67,1.8
+S1_baseline,Fingerprint only,13.0,64.7,80.95,2.07
+S1_baseline,SUM (w=0.5),5.85,80.61,93.29,1.36
+S1_baseline,Logistic Reg.,5.94,80.03,93.33,1.39
+S1_baseline,GMM-LR,5.55,81.48,93.88,1.4
+S1_baseline,Quality-MLP,7.22,76.85,91.83,1.6
+S1_baseline,OPT-W,6.02,79.95,93.21,1.56
+S1_baseline,QCN-W,6.23,79.87,92.98,1.61
+S1_baseline,QAG-W (proposed),6.35,78.55,92.71,1.41
+S2_face_mask,Face only,25.77,27.83,58.79,1.73
+S2_face_mask,Fingerprint only,13.0,64.7,80.95,2.07
+S2_face_mask,SUM (w=0.5),9.29,71.49,89.33,1.57
+S2_face_mask,Logistic Reg.,9.01,71.55,88.83,1.47
+S2_face_mask,GMM-LR,8.37,72.77,89.05,1.56
+S2_face_mask,Quality-MLP,7.15,74.73,90.67,1.43
+S2_face_mask,OPT-W,9.05,71.54,88.55,1.64
+S2_face_mask,QCN-W,6.62,77.42,92.43,1.59
+S2_face_mask,QAG-W (proposed),6.57,77.03,92.38,1.43
+S3_fp_partial,Face only,17.19,53.65,75.67,1.8
+S3_fp_partial,Fingerprint only,24.51,40.86,61.67,2.09
+S3_fp_partial,SUM (w=0.5),11.18,61.04,84.71,1.6
+S3_fp_partial,Logistic Reg.,10.86,65.93,86.45,1.53
+S3_fp_partial,GMM-LR,9.59,69.49,86.93,1.59
+S3_fp_partial,Quality-MLP,11.33,62.25,83.81,2.2
+S3_fp_partial,OPT-W,11.0,65.5,86.38,1.65
+S3_fp_partial,QCN-W,10.88,65.06,85.86,1.51
+S3_fp_partial,QAG-W (proposed),10.36,64.16,85.6,1.39
+S4_both,Face only,25.77,27.83,58.79,1.73
+S4_both,Fingerprint only,24.51,40.86,61.67,2.09
+S4_both,SUM (w=0.5),15.78,49.77,76.67,1.74
+S4_both,Logistic Reg.,15.75,50.62,77.5,1.53
+S4_both,GMM-LR,14.46,53.4,79.12,1.62
+S4_both,Quality-MLP,11.13,56.38,83.69,1.63
+S4_both,OPT-W,15.84,50.1,76.9,1.67
+S4_both,QCN-W,11.03,60.71,85.86,1.61
+S4_both,QAG-W (proposed),10.68,61.18,85.64,1.52
+D1_deep_clean,Face only,0.0,100.0,100.0,0.0
+D1_deep_clean,Fingerprint only,4.42,88.98,95.81,1.21
+D1_deep_clean,SUM (w=0.5),0.0,100.0,100.0,0.0
+D1_deep_clean,Logistic Reg.,0.0,100.0,100.0,0.0
+D1_deep_clean,GMM-LR,0.0,100.0,100.0,0.0
+D1_deep_clean,Quality-MLP,0.58,99.01,99.9,0.65
+D1_deep_clean,OPT-W,0.0,100.0,100.0,0.0
+D1_deep_clean,QCN-W,0.0,100.0,100.0,0.0
+D1_deep_clean,QAG-W (proposed),0.0,100.0,100.0,0.0
+D2_deep_face_unc,Face only,14.02,31.85,69.26,1.62
+D2_deep_face_unc,Fingerprint only,4.42,88.98,95.81,1.21
+D2_deep_face_unc,SUM (w=0.5),2.82,87.32,97.1,0.57
+D2_deep_face_unc,Logistic Reg.,2.34,93.4,98.21,0.49
+D2_deep_face_unc,GMM-LR,2.36,93.49,98.31,0.58
+D2_deep_face_unc,Quality-MLP,2.99,91.42,97.38,0.84
+D2_deep_face_unc,OPT-W,2.36,93.29,98.19,0.52
+D2_deep_face_unc,QCN-W,2.07,94.67,98.38,0.53
+D2_deep_face_unc,QAG-W (proposed),2.05,94.83,98.57,0.52
+D3_deep_fp_partial,Face only,0.0,100.0,100.0,0.0
+D3_deep_fp_partial,Fingerprint only,12.81,70.67,83.57,1.47
+D3_deep_fp_partial,SUM (w=0.5),0.05,99.97,100.0,0.05
+D3_deep_fp_partial,Logistic Reg.,0.0,100.0,100.0,0.0
+D3_deep_fp_partial,GMM-LR,0.0,100.0,100.0,0.0
+D3_deep_fp_partial,Quality-MLP,0.48,99.0,99.88,0.54
+D3_deep_fp_partial,OPT-W,0.0,100.0,100.0,0.0
+D3_deep_fp_partial,QCN-W,0.0,100.0,100.0,0.0
+D3_deep_fp_partial,QAG-W (proposed),0.0,100.0,100.0,0.0
+D4_deep_both,Face only,14.02,31.85,69.26,1.62
+D4_deep_both,Fingerprint only,12.81,70.67,83.57,1.47
+D4_deep_both,SUM (w=0.5),5.81,77.27,93.07,0.92
+D4_deep_both,Logistic Reg.,5.89,78.04,93.17,0.87
+D4_deep_both,GMM-LR,5.48,80.21,93.81,0.85
+D4_deep_both,Quality-MLP,5.78,79.86,93.0,0.96
+D4_deep_both,OPT-W,5.91,75.89,92.67,0.91
+D4_deep_both,QCN-W,5.35,83.39,93.88,0.8
+D4_deep_both,QAG-W (proposed),5.26,83.59,93.95,0.76

@@ -1,0 +1,76 @@
+norm,proposed,baseline,mean_EER_diff,wins,ties,losses,p_value
+minmax,QAG-W (proposed),Face only,0.0,0,30,0,1.0
+minmax,QAG-W (proposed),Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+minmax,QAG-W (proposed),SUM (w=0.5),-0.0005482456140350877,2,28,0,0.15729920705028502
+minmax,QAG-W (proposed),EER-weighted,0.0,0,30,0,1.0
+minmax,QAG-W (proposed),Logistic Reg.,0.0,0,30,0,1.0
+minmax,QAG-W (proposed),GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+minmax,QAG-W (proposed),Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+minmax,QAG-W (proposed),OPT-W,0.0,0,30,0,1.0
+minmax,QAG-W (proposed),QCN-W,0.0,0,30,0,1.0
+minmax,QCN-W,Face only,0.0,0,30,0,1.0
+minmax,QCN-W,Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+minmax,QCN-W,SUM (w=0.5),-0.0005482456140350877,2,28,0,0.15729920705028502
+minmax,QCN-W,EER-weighted,0.0,0,30,0,1.0
+minmax,QCN-W,Logistic Reg.,0.0,0,30,0,1.0
+minmax,QCN-W,GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+minmax,QCN-W,Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+minmax,QCN-W,OPT-W,0.0,0,30,0,1.0
+minmax,OPT-W,Face only,0.0,0,30,0,1.0
+minmax,OPT-W,Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+minmax,OPT-W,SUM (w=0.5),-0.0005482456140350877,2,28,0,0.15729920705028502
+minmax,OPT-W,EER-weighted,0.0,0,30,0,1.0
+minmax,OPT-W,Logistic Reg.,0.0,0,30,0,1.0
+minmax,OPT-W,GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+minmax,OPT-W,Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+minmax,OPT-W,QCN-W,0.0,0,30,0,1.0
+zscore,QAG-W (proposed),Face only,0.0,0,30,0,1.0
+zscore,QAG-W (proposed),Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+zscore,QAG-W (proposed),SUM (w=0.5),-0.04523026315789474,27,3,0,5.221015822988769e-06
+zscore,QAG-W (proposed),EER-weighted,0.0,0,30,0,1.0
+zscore,QAG-W (proposed),Logistic Reg.,0.0,0,30,0,1.0
+zscore,QAG-W (proposed),GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+zscore,QAG-W (proposed),Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+zscore,QAG-W (proposed),OPT-W,0.0,0,30,0,1.0
+zscore,QAG-W (proposed),QCN-W,0.0,0,30,0,1.0
+zscore,QCN-W,Face only,0.0,0,30,0,1.0
+zscore,QCN-W,Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+zscore,QCN-W,SUM (w=0.5),-0.04523026315789474,27,3,0,5.221015822988769e-06
+zscore,QCN-W,EER-weighted,0.0,0,30,0,1.0
+zscore,QCN-W,Logistic Reg.,0.0,0,30,0,1.0
+zscore,QCN-W,GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+zscore,QCN-W,Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+zscore,QCN-W,OPT-W,0.0,0,30,0,1.0
+zscore,OPT-W,Face only,0.0,0,30,0,1.0
+zscore,OPT-W,Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+zscore,OPT-W,SUM (w=0.5),-0.04523026315789474,27,3,0,5.221015822988769e-06
+zscore,OPT-W,EER-weighted,0.0,0,30,0,1.0
+zscore,OPT-W,Logistic Reg.,0.0,0,30,0,1.0
+zscore,OPT-W,GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+zscore,OPT-W,Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+zscore,OPT-W,QCN-W,0.0,0,30,0,1.0
+tanh,QAG-W (proposed),Face only,0.0,0,30,0,1.0
+tanh,QAG-W (proposed),Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+tanh,QAG-W (proposed),SUM (w=0.5),0.0,0,30,0,1.0
+tanh,QAG-W (proposed),EER-weighted,0.0,0,30,0,1.0
+tanh,QAG-W (proposed),Logistic Reg.,0.0,0,30,0,1.0
+tanh,QAG-W (proposed),GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+tanh,QAG-W (proposed),Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+tanh,QAG-W (proposed),OPT-W,0.0,0,30,0,1.0
+tanh,QAG-W (proposed),QCN-W,0.0,0,30,0,1.0
+tanh,QCN-W,Face only,0.0,0,30,0,1.0
+tanh,QCN-W,Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+tanh,QCN-W,SUM (w=0.5),0.0,0,30,0,1.0
+tanh,QCN-W,EER-weighted,0.0,0,30,0,1.0
+tanh,QCN-W,Logistic Reg.,0.0,0,30,0,1.0
+tanh,QCN-W,GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+tanh,QCN-W,Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+tanh,QCN-W,OPT-W,0.0,0,30,0,1.0
+tanh,OPT-W,Face only,0.0,0,30,0,1.0
+tanh,OPT-W,Fingerprint only,-12.808231516290727,30,0,0,1.7278603148724103e-06
+tanh,OPT-W,SUM (w=0.5),0.0,0,30,0,1.0
+tanh,OPT-W,EER-weighted,0.0,0,30,0,1.0
+tanh,OPT-W,Logistic Reg.,0.0,0,30,0,1.0
+tanh,OPT-W,GMM-LR,-0.00027412280701754384,1,29,0,0.31731050786291415
+tanh,OPT-W,Quality-MLP,-0.4827302631578938,27,3,0,5.528155236855418e-06
+tanh,OPT-W,QCN-W,0.0,0,30,0,1.0

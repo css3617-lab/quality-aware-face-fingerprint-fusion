@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Quality-aware weighting in score-level fusion of deep face and fingerprint recognizers"
+authors:
+  - family-names: Cho
+    given-names: Seongsoo
+    affiliation: Hansung University
+  - family-names: Kong
+    given-names: Joonik
+    affiliation: Induk University
+license: MIT
+repository-code: "https://github.com/css3617-lab/quality-aware-face-fingerprint-fusion"
+preferred-citation:
+  type: article
+  title: "Conditions for Effective Quality-Aware Weighting in Score-Level Fusion of Deep Face and Fingerprint Recognizers under Degraded Acquisition"
+  authors:
+    - family-names: Cho
+      given-names: Seongsoo
+    - family-names: Kong
+      given-names: Joonik
+  journal: "IEEE Access"
+  year: 2026
+  notes: "Submitted"

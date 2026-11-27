@@ -1,0 +1,611 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{bm}
+\usepackage{booktabs}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+\newcommand{\Dlt}{\mbox{\usefont{OT1}{cmr}{m}{n}\char1}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2024.0429000}
+
+\title{Conditions for Effective Quality-Aware Weighting in Score-Level Fusion of Deep Face and Fingerprint Recognizers under Degraded Acquisition}
+\author{\uppercase{Seongsoo Cho}\authorrefmark{1} AND \uppercase{Joonik Kong}\authorrefmark{2}}
+
+\address[1]{Department of Applied Artificial Intelligence, Hansung University, Seoul 02876, Republic of Korea (e-mail: css3617@hansung.kr)}
+\address[2]{Department of Computer Software, Induk University, Seoul 01878, Republic of Korea}
+
+\tfootnote{[Funding information to be added by the authors.]}
+
+\markboth
+{S. Cho and J. Kong: Conditions for Effective Quality-Aware Weighting in Face and Fingerprint Fusion}
+{S. Cho and J. Kong: Conditions for Effective Quality-Aware Weighting in Face and Fingerprint Fusion}
+
+\corresp{Corresponding author: Joonik Kong (e-mail: joonik@induk.ac.kr).}
+
+\begin{abstract}
+Score-level fusion of face and fingerprint is usually performed with a fixed weight, whereas recent studies propose increasingly elaborate quality-aware schemes, and it is unclear when their added complexity pays off for modern deep recognizers. We report a controlled study in which an ArcFace face recognizer and a FingerNet-based minutiae matcher are fused under clean, degraded-face, partial-fingerprint and doubly degraded acquisition on two chimeric databases: laboratory ORL faces with FVC2002 fingerprints (40 subjects) and in-the-wild LFW faces with fingerprints from eight FVC sensors (150 subjects). Fifteen fusion schemes, including fixed rules, performance-based weights, logistic regression, Gaussian-mixture likelihood-ratio fusion, a quality-aware neural network and a quality-aware gated weighting scheme, are compared over 30 subject-disjoint repetitions with paired significance tests. Three findings emerge. First, an optimized fixed weight only corrects the average reliability imbalance between the matchers. Second, quality adaptation adds a significant gain over the best fixed weight only when a degradation shifts the score distribution of one modality from comparison to comparison: it reduced the equal error rate by 11--13\% for low-resolution and masked laboratory faces and by 3--15\% for partial fingerprints, but was 7\% worse when the face recognizer remained robust on degraded web faces, where the plain sum rule was best. Third, the gated scheme reduced the equal error rate of the sum rule from 2.82\% to 2.05\% and from 1.80\% to 1.53\% in the corresponding scenarios, and it was never significantly worse than logistic regression or likelihood-ratio fusion. Practical guidance for choosing a fusion scheme is derived.
+\end{abstract}
+
+\begin{keywords}
+Biometrics, deep learning, face recognition, fingerprint recognition, multimodal biometrics, sample quality, score-level fusion.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\section{Introduction}\label{sec:1}
+\PARstart{B}{iometric} recognition is now routine in access control, border management and mobile authentication~\cite{jain2004}. Each trait fails in predictable ways. Face recognition degrades with distance, blur and occlusion. Fingerprint recognition degrades with partial contact, skin condition and sensor noise. Multimodal systems combine evidence from several traits, and score-level fusion is the most widely used integration strategy because it needs only the scores that matchers already output~\cite{ross2003,kittler1998}.
+
+
+The central design choice in score-level fusion is how to weight the modalities. Fixed rules such as the sum rule assume equal reliability. Performance-based weights~\cite{snelick2005}, trained classifiers and likelihood-ratio fusion~\cite{nandakumar2008} learn a mapping from development data, but apply the same mapping to every comparison. Quality-dependent fusion goes one step further and lets measures of sample quality modulate the fusion~\cite{fierrez2005,kittler2007,poh2009,poh2010,poh2012}. Most of this literature predates deep recognizers. Deep matchers are very accurate in nominal conditions, but their scores shift in characteristic ways under low resolution, occlusion or partial capture~\cite{wang2021,damer2020}. Recent deep multimodal systems typically use fixed rules or feature-level networks~\cite{soleymani2018,shinde2023}. As a result, there is little evidence on \emph{the conditions under which a quality-aware weighting scheme justifies its complexity over a fixed weight or a standard trained fusion for current deep face and fingerprint recognizers}.
+
+
+This paper identifies these conditions empirically rather than proposing yet another fusion rule as universally superior. We fuse an ArcFace face recognizer~\cite{guo2022,deng2019} and a FingerNet-based minutiae matcher~\cite{tang2017} under controlled degradations on two databases of different character and scale. We compare fifteen fusion schemes with a subject-disjoint protocol and paired significance tests. The contributions are:
+
+\begin{enumerate}
+\item A controlled two-dataset study of score-level fusion for deep face and fingerprint recognizers: 40 and 150 chimeric subjects, laboratory and in-the-wild faces, one and eight fingerprint sensors, four acquisition scenarios each, 30 repetitions.
+\item A decomposition of fusion gains into two parts: a \emph{static} part (the best fixed weight versus the sum rule), explained by the average reliability imbalance between the matchers, and an \emph{adaptive} part (quality-aware versus the best fixed weight), which appears only when a degradation shifts one modality's score distribution between comparisons.
+\item QAG-W, a lightweight and interpretable reference scheme that combines quality-conditioned Z-normalization with a four-parameter logistic quality gate. We report where it helps, where it does not, and how it compares with logistic regression and likelihood-ratio fusion.
+\item Practical guidance for choosing a fusion scheme from properties measurable on development data, together with released code, score matrices and per-repetition results.
+\end{enumerate}
+
+Section~\ref{sec:2} reviews related work, Section~\ref{sec:3} describes the recognizers and fusion schemes, Section~\ref{sec:4} the databases and protocol, and Section~\ref{sec:5} the results. Section~\ref{sec:6} discusses implications and limitations, and Section~\ref{sec:7} concludes.
+
+
+\section{Related Work}\label{sec:2}
+
+
+\subsection{Score Normalization and Fixed-weight Fusion}\label{sec:2.1}
+
+
+Scores from different matchers must be normalized before combination. Jain et al.~\cite{jain2005} showed that the choice of normalization (min--max, Z-score, tanh) matters as much as the combination rule. Kittler et al.~\cite{kittler1998} derived the sum, product, max and min rules within a common Bayesian framework. Snelick et al.~\cite{snelick2005} weighted matchers inversely to their equal error rates. Nandakumar et al.~\cite{nandakumar2008} modelled genuine and impostor score densities with Gaussian mixtures and fused by the likelihood ratio, which is optimal when the densities are estimated well. All of these apply one mapping to every comparison.
+
+
+\subsection{Quality-dependent Fusion}\label{sec:2.2}
+
+
+Sample quality predicts matcher performance~\cite{grother2007}. Fierrez-Aguilar et al.~\cite{fierrez2005} adapted a discriminative fusion classifier with quality measures, and Kittler et al.~\cite{kittler2007} used quality to control expert influence. The BioSecure benchmark~\cite{poh2009} compared 22 quality-dependent and cost-sensitive algorithms. Poh et al.~\cite{poh2010} normalized each device's scores conditionally on quality-derived clusters, and Poh and Kittler~\cite{poh2012} unified these ideas in a Bayesian framework. The quality-conditioned normalization used here follows~\cite{poh2010}. Our focus is not a new normalization. It is the question of when such adaptation helps once deep recognizers are used.
+
+
+\subsection{Deep Face and Fingerprint Recognition}\label{sec:2.3}
+
+
+Deep face recognition is dominated by margin-based losses such as ArcFace~\cite{deng2019}, trained on large datasets such as WebFace260M~\cite{zhu2021}, with alignment from five-point detectors such as SCRFD~\cite{guo2022}. The norm of a deep face embedding correlates with image quality~\cite{meng2021,kim2022}, and masks and low resolution remain important failure modes~\cite{damer2020,wang2021}. In fingerprint recognition, FingerNet~\cite{tang2017} extracts orientation, segmentation, enhancement and minutiae with one network. Fixed-length deep representations have also been proposed~\cite{engelsma2021}. Minutiae are still compared with alignment-based or local-structure matchers~\cite{jiang2000,cappelli2010}. Generic learned local features such as SuperPoint and LightGlue~\cite{detone2018,lindenberger2023} are designed for natural images.
+
+
+\section{Recognizers and Fusion Schemes}\label{sec:3}
+
+
+Fig.~\ref{fig:framework} summarizes the processing chain. Each modality produces a comparison score and a pair-level quality vector, which feed the fusion schemes of Sections 3.3--3.5.
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.92\textwidth]{Fig1.png}
+\caption{Processing chain and the QAG-W reference scheme. The face branch uses SCRFD detection, five-point alignment and ArcFace ResNet-50. The fingerprint branch uses FingerNet minutiae and a local-structure matcher. QAG-W Z-normalizes each score with the impostor statistics of its quality condition, then fuses the scores with a comparison-specific fingerprint weight $w_{p}$ produced by a logistic gate on the quality vector \textbf{q}.}\label{fig:framework}
+\end{figure*}
+
+
+\subsection{Unimodal Matchers}\label{sec:3.1}
+
+
+\textbf{Face.} Images are zero-padded and passed to the SCRFD-10GF detector~\cite{guo2022} at 640 $\times$ 640 input. In Dataset B, LFW images may contain several people. The detection closest to the image centre (the labelled person) is therefore kept, rather than the most confident one. The five landmarks define a similarity transform to the 112 $\times$ 112 ArcFace template, and the crop is embedded by ArcFace ResNet-50 trained on WebFace600K~\cite{deng2019,zhu2021}. The score is the cosine similarity of L2-normalized embeddings. When no face is detected (0.4\% of degraded LFW captures; 5.3\% of degraded ORL captures), the mean landmark configuration of the clean images is used.
+
+
+\textbf{Fingerprint.} FingerNet~\cite{tang2017} predicts the orientation field, segmentation, an enhanced image and a minutia map. We use the released pre-trained weights and a NumPy re-implementation of the forward pass, so the pipeline runs without a deep learning framework. Minutiae with confidence $\geq$ 0.5 are kept after non-maximum suppression (16 pixels, 30$^{\circ}$). Each minutia is described by its \emph{K} = 5 nearest neighbours (distance, radial angle, direction difference), following~\cite{jiang2000}. The ten most similar local structures generate rigid alignments, each refined by least squares on minutiae paired within 15 pixels and 30$^{\circ}$. With confidences \emph{$c_{i}$} and paired set \emph{P}, the score is
+
+\begin{equation}
+s_{p} = 100\cdot\frac{\Bigl(\sum_{(i,j)\in P} c_{i}^{A}\,c_{j}^{B}\Bigr)^{2}}{\sum_{i} c_{i}^{A}\cdot\sum_{j} c_{j}^{B}}\label{eq:sp}
+\end{equation}
+
+\subsection{No-reference Quality Measures}\label{sec:3.2}
+
+
+Two face cues are used. The first is \emph{$\rho$}, the log-variance of the Laplacian over the eye region, which drops with blur and low resolution. The second is \emph{$\eta$}, the ratio of gradient energy in the lower face to that in the upper face, which drops under occlusion. In Dataset A, the cues are computed on the tightly cropped ORL image. In Dataset B, they are computed on the aligned 112 $\times$ 112 crop, because LFW images contain background. Both cues are expressed relative to their value on clean enrolment images, and the face quality is the worse of the two:
+
+\begin{equation}
+q_{f} = \min\left(\frac{\rho}{\bar{\rho}},\ \frac{\eta}{\bar{\eta}}\right)\label{eq:qf}
+\end{equation}
+
+The fingerprint quality \emph{$q_{p}$} is the number of retained FingerNet minutiae. For a comparison of images \emph{a} and \emph{b}, the pair-level quality vector is
+
+\begin{equation}
+\mathbf{q} = \bigl[\min(q_{p}^{a},q_{p}^{b}),\ \min(q_{f}^{a},q_{f}^{b}),\ \max(q_{f}^{a},q_{f}^{b})\bigr]^{\top}\label{eq:q}
+\end{equation}
+
+Each component is standardized with development-set (DEV) statistics.
+
+
+\subsection{Baseline Fusion Schemes}\label{sec:3.3}
+
+
+We evaluate the following baselines:
+
+\begin{itemize}
+\item Each modality alone.
+\item The sum, max, min and product rules~\cite{kittler1998}.
+\item EER-based~\cite{snelick2005}, d$'$-based and Fisher-ratio-based weights.
+\item Class-balanced logistic regression.
+\item Gaussian-mixture likelihood-ratio fusion (GMM-LR; three full-covariance components per class)~\cite{nandakumar2008}.
+\item A quality-aware multilayer perceptron (Quality-MLP; hidden layers of 16 and 8 units) fed with both normalized scores and the quality vector.
+\item \textbf{OPT-W}, the fixed weight w $\in$ \{0, 0.01, \ldots{}, 1\} that minimizes DEV EER under global Z-score normalization. OPT-W is the best achievable \emph{static} weight and serves as the reference for measuring the adaptive gain.
+\end{itemize}
+
+Unless stated otherwise, scores are Z-normalized; min--max and tanh normalization~\cite{jain2005} were also evaluated.
+
+
+\subsection{Quality-conditioned Normalization (QCN-W)}\label{sec:3.4}
+
+
+A matcher's impostor distribution moves when quality changes. Masked-versus-clean face comparisons, for instance, give systematically lower similarities. Following~\cite{poh2010}, every comparison is assigned a discrete condition per modality.
+
+\begin{itemize}
+\item \textbf{Face condition} \emph{$c_{f}$} $\in$ \{0, 1, 2\}: the number of low-quality images in the pair, where an image is low-quality when \emph{$q_{f}$} falls below a threshold found by one-dimensional 2-means clustering of DEV images. The face condition is used only when the two clusters are clearly separated, i.e. when Ashman's coefficient~\cite{ashman1994} exceeds 2:
+\end{itemize}
+\begin{equation}
+D = \frac{\sqrt{2}\,\lvert\mu_{1}-\mu_{2}\rvert}{\sqrt{\sigma_{1}^{2}+\sigma_{2}^{2}}}\label{eq:ashman}
+\end{equation}
+\begin{itemize}
+\item \textbf{Fingerprint condition} \emph{$c_{p}$} $\in$ \{0, 1, 2\}: the DEV tertile of the pair's minimum minutia count.
+\end{itemize}
+
+Scores are Z-normalized with the DEV impostor statistics of their condition. The global statistics are used if a condition has fewer than 30 impostor scores:
+
+\begin{equation}
+z_{m} = \frac{s_{m}-\mu_{m,c}^{\mathrm{imp}}}{\sigma_{m,c}^{\mathrm{imp}}},\qquad m\in\{f,p\}\label{eq:qcn}
+\end{equation}
+
+QCN-W then searches the best fixed weight on the conditioned scores, exactly as OPT-W does.
+
+
+\subsection{Quality-aware Gated Weighting (QAG-W)}\label{sec:3.5}
+
+
+QAG-W replaces the fixed weight of QCN-W by a logistic function of the pair quality,
+
+\begin{equation}
+w_{p}(\mathbf{q}) = \sigma\bigl(\theta_{0}+\boldsymbol{\theta}^{\top}\mathbf{q}\bigr),\qquad S=(1-w_{p})\,z_{f}+w_{p}\,z_{p}\label{eq:gate}
+\end{equation}
+
+so the fused score remains a convex combination whose weight can be inspected for each comparison. The gate parameters are learned with a scale \emph{a} and offset \emph{b} by minimizing a class-balanced logistic loss on DEV:
+
+\begin{equation}
+\mathcal{L} = \frac{1}{n}\sum_{k}\omega_{y_{k}}\,\ell\bigl(y_{k},\,aS_{k}+b\bigr)+\lambda\lVert\boldsymbol{\theta}\rVert^{2}\label{eq:loss}
+\end{equation}
+
+Here $\ell$ is the binary cross-entropy, $\omega$ compensates for the genuine/impostor imbalance, and $\lambda$ = 0.01. Optimization uses L-BFGS-B, initialized at the QCN-W weight. Training takes well under a second, and inference costs a few operations per comparison. Moving from OPT-W to QCN-W and then to QAG-W isolates the effect of conditioned normalization and of comparison-specific weighting, respectively.
+
+
+\section{Databases and Protocol}\label{sec:4}
+
+
+\subsection{Chimeric Databases}\label{sec:4.1}
+
+
+No public database provides both traits for the same people with the required variations, so we use the standard chimeric protocol. Faces of one database are paired at random with fingerprints of another, and the two traits are assumed independent. Table~\ref{tab:data} summarizes the two databases.
+
+\begin{itemize}
+\item \textbf{Dataset A} pairs the 40 subjects of ORL (AT\&T)~\cite{samaria1994} with 40 of the 100 fingers of FVC2002 DB3\_A~\cite{maio2002}. Each virtual subject has 8 samples.
+\item \textbf{Dataset B} pairs 150 of the 152 LFW identities~\cite{huang2007,huang2012} that have at least six deep-funneled images with 150 of 180 fingers. The fingers come from eight sensors: FVC2000 DB1--DB3~\cite{maio2000}, FVC2002 DB3~\cite{maio2002} and FVC2004 DB1--DB4~\cite{maio2004}. Each virtual subject has 6 samples.
+\end{itemize}
+
+Dataset B is harder on the fingerprint side (several sensors, including the distorted FVC2004 impressions) and more realistic on the face side (unconstrained web photographs). The identities, fingers and samples, and their pairing, are redrawn in every repetition.
+
+
+\begin{table*}[!t]
+\caption{Chimeric databases and evaluation protocol.}\label{tab:data}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.299\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.321\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.380\linewidth-2\tabcolsep\relax}}
+\hline
+ & Dataset A & Dataset B \\
+\hline
+Faces & ORL: 40 subjects, laboratory & LFW (deep-funneled): 152 identities $\geq$ 6 images, in the wild \\
+Fingerprints & FVC2002 DB3\_A: 100 fingers, 1 capacitive sensor & 180 fingers, 8 sensors (FVC2000 DB1--3, FVC2002 DB3, FVC2004 DB1--4) \\
+Virtual subjects $\times$ samples & 40 $\times$ 8 & 150 $\times$ 6 \\
+DEV / TEST split (subjects) & 20 / 20 & 75 / 75 \\
+TEST genuine / impostor comparisons & 560 / 12,160 & 1,125 / 100,800 \\
+Identification (gallery / probes) & 20 / 140 & 75 / 375 \\
+Repetitions & 30 & 30 \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\subsection{Degradation Scenarios}\label{sec:4.2}
+
+
+Synthetic degradations are applied independently to each capture with fixed seeds (Figs.~\ref{fig:samplesA} and~\ref{fig:samplesB}). The four scenarios are: clean (A1/B1); degraded face (A2/B2), where each face capture becomes low-resolution with probability 0.5 and masked with probability 0.3; partial fingerprint (A3/B3); and both degraded (A4/B4).
+
+\begin{itemize}
+\item \textbf{Low resolution} emulates long-distance capture. The image is blurred, down-sampled until the face is 10--17 pixels wide, given sensor noise and up-sampled back. In Dataset B the face width is estimated from the inter-ocular distance.
+\item \textbf{Masks} are polygons from the nose downward. In Dataset B they are placed with the detected landmarks.
+\item \textbf{Partial fingerprints} keep a random window covering 30--100\% of the impression area, with added noise.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{Fig2.png}
+\caption{Dataset A examples. Top: ORL face (clean), synthetic mask, low-resolution capture (12-pixel face width), mask with low resolution. Bottom: FVC2002 DB3\_A impressions with FingerNet minutiae, clean and partial.}\label{fig:samplesA}
+\end{figure*}
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{Fig3.png}
+\caption{Dataset B examples. Top: LFW face (clean) and its degraded versions. Bottom: one impression from six of the eight fingerprint sensors.}\label{fig:samplesB}
+\end{figure*}
+
+
+\subsection{Protocol and Metrics}\label{sec:4.3}
+
+
+In every repetition, subjects are split into subject-disjoint DEV and TEST halves. All normalization statistics, quality thresholds, weights and classifiers are estimated on DEV only.
+
+\begin{itemize}
+\item \textbf{Verification:} all TEST pairs, reported as equal error rate (EER), genuine acceptance rate (GAR) at false acceptance rates (FAR) of 1\% and 0.1\%, and AUC.
+\item \textbf{Identification:} closed set, with the first sample of each TEST subject as gallery, reported as the rank-1 rate.
+\end{itemize}
+
+Results are means $\pm$ standard deviations over 30 repetitions. Methods are compared with the two-sided Wilcoxon signed-rank test on paired per-repetition EERs, with Holm correction~\cite{holm1979} across the baselines of each scenario. Heavy stages (face embedding, FingerNet, minutiae matching) ran on a two-core CPU without a GPU, and Table~\ref{tab:cost} lists the costs.
+
+
+\begin{table}[!t]
+\caption{Processing cost on two-core CPUs (no GPU).}\label{tab:cost}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.756\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.244\linewidth-2\tabcolsep\relax}}
+\hline
+Stage & Cost \\
+\hline
+SCRFD detection + ArcFace embedding (per image) & $\approx$ 0.7--0.9 s \\
+FingerNet, NumPy implementation (per impression, 300 $\times$ 300 to 640 $\times$ 480 pixels, 1 core) & $\approx$ 2.7--8 s \\
+Minutiae matching (per comparison, 1 core) & $\approx$ 3 ms \\
+QAG-W training on DEV / fusion per comparison & < 1 s / < 1 $\mu$s \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Results}\label{sec:5}
+
+
+\subsection{Unimodal Performance}\label{sec:5.1}
+
+
+Table~\ref{tab:uni} lists the unimodal error rates. ArcFace is nearly error-free on clean faces in both datasets. The same degradations hurt it far more on ORL (EER 14.02\%) than on LFW (4.71\%): LFW images carry more context and texture around the face, and the ORL faces become extremely small after down-sampling. FingerNet-based matching reached 4.16\% EER on FVC2002 DB3\_A and 3.67\% over the eight sensors of Dataset B, with sensor-wise EERs between 1.09\% and 6.13\%. Partial impressions roughly tripled the fingerprint error. Fig.~\ref{fig:distB} shows that the degradations add a heavy tail of low genuine scores. As a negative control, generic SuperPoint + LightGlue features~\cite{detone2018,lindenberger2023} gave 24--30\% EER on fingerprints, confirming the need for fingerprint-specific models.
+
+
+\begin{table}[!t]
+\caption{Unimodal verification EER (\%). Full-set values use all comparisons of the database; TEST values are 30-repetition means.}\label{tab:uni}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.535\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.233\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.233\linewidth-2\tabcolsep\relax}}
+\hline
+Matcher and condition & Dataset A & Dataset B \\
+\hline
+ArcFace, clean (full set) & 0.00 & 0.12 \\
+ArcFace, low-resolution/mask mix (TEST) & 14.02 $\pm$ 1.62 & 4.71 $\pm$ 0.59 \\
+FingerNet matcher, clean (full set) & 4.16 & 3.67 \\
+FingerNet matcher, clean (TEST) & 4.42 $\pm$ 1.21 & 3.72 $\pm$ 0.55 \\
+FingerNet matcher, partial impressions (TEST) & 12.81 $\pm$ 1.47 & 10.66 $\pm$ 0.88 \\
+Classical: LBP face / Gabor + crossing-number fingerprint (full set) & 17.11 / 12.88 & --- \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{Fig4.png}
+\caption{Genuine and impostor score distributions in Dataset B: ArcFace on (a) clean and (b) degraded LFW faces; the FingerNet-based matcher on (c) clean and (d) partial multi-sensor impressions.}\label{fig:distB}
+\end{figure*}
+
+
+\subsection{Fusion Results}\label{sec:5.2}
+
+
+Fig.~\ref{fig:scen} summarizes all eight scenarios. Tables~\ref{tab:resA} and~\ref{tab:resB} give the detailed results for the informative scenarios. In A1 and A3 the face matcher alone is already error-free on ORL, and every weighted or learned fusion also reaches 0\% EER, so these scenarios cannot rank fusion schemes. In B1 and B3 the face error is small (0.13\%), but the fusion schemes remain distinguishable.
+
+
+\begin{table*}[!t]
+\caption{Dataset A: degraded-face (A2) and both-degraded (A4) scenarios. TEST, 30 repetitions, mean $\pm$ s.d. Best fusion value per column in bold.}\label{tab:resA}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.313\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.172\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.172\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.172\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.172\linewidth-2\tabcolsep\relax}}
+\hline
+Method & A2 EER (\%) & A2 GAR@0.1\% & A4 EER (\%) & A4 GAR@0.1\% \\
+\hline
+Face only & 14.02 $\pm$ 1.62 & 31.85 $\pm$ 4.27 & 14.02 $\pm$ 1.62 & 31.85 $\pm$ 4.27 \\
+Fingerprint only & 4.42 $\pm$ 1.21 & 88.98 $\pm$ 2.83 & 12.81 $\pm$ 1.47 & 70.67 $\pm$ 3.62 \\
+\hline
+Sum rule (w = 0.5) & 2.82 $\pm$ 0.57 & 87.32 $\pm$ 3.93 & 5.81 $\pm$ 0.92 & 77.27 $\pm$ 4.53 \\
+EER-based weighting & 2.50 $\pm$ 0.67 & 93.39 $\pm$ 2.02 & 5.93 $\pm$ 0.83 & 78.74 $\pm$ 4.99 \\
+Logistic regression & 2.34 $\pm$ 0.49 & 93.40 $\pm$ 1.91 & 5.89 $\pm$ 0.87 & 78.04 $\pm$ 5.21 \\
+GMM likelihood ratio & 2.36 $\pm$ 0.58 & 93.49 $\pm$ 1.93 & 5.48 $\pm$ 0.85 & 80.21 $\pm$ 2.79 \\
+Quality-aware MLP & 2.99 $\pm$ 0.84 & 91.42 $\pm$ 2.96 & 5.78 $\pm$ 0.96 & 79.86 $\pm$ 4.17 \\
+\hline
+OPT-W (best fixed weight) & 2.36 $\pm$ 0.52 & 93.29 $\pm$ 1.89 & 5.91 $\pm$ 0.91 & 75.89 $\pm$ 7.38 \\
+QCN-W & 2.07 $\pm$ 0.53 & 94.67 $\pm$ 1.40 & 5.35 $\pm$ 0.80 & 83.39 $\pm$ 3.14 \\
+\textbf{QAG-W} & \textbf{2.05 $\pm$ 0.52} & \textbf{94.83 $\pm$ 1.44} & \textbf{5.26 $\pm$ 0.76} & \textbf{83.59 $\pm$ 2.60} \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[!t]
+\caption{Dataset B: all four scenarios (EER in \%, three decimals because of the low error levels; GAR at FAR = 0.1\%). TEST, 30 repetitions, means.}\label{tab:resB}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.280\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.116\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.116\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.127\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.116\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.116\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.127\linewidth-2\tabcolsep\relax}}
+\hline
+Method & B1 EER & B2 EER & B2 GAR@0.1\% & B3 EER & B4 EER & B4 GAR@0.1\% \\
+\hline
+Face only & 0.128 & 4.707 & 77.98 & 0.128 & 4.707 & 77.98 \\
+Fingerprint only & 3.720 & 3.720 & 84.93 & 10.664 & 10.664 & 67.72 \\
+\hline
+Sum rule (w = 0.5) & 0.060 & \textbf{0.619} & 97.36 & 0.133 & 1.804 & 92.31 \\
+EER-based weighting & 0.105 & 0.673 & 96.63 & 0.121 & 1.614 & 93.33 \\
+Logistic regression & \textbf{0.023} & 0.647 & 97.47 & 0.056 & 1.556 & 93.55 \\
+GMM likelihood ratio & 0.048 & 0.655 & 96.97 & 0.057 & \textbf{1.488} & 92.95 \\
+Quality-aware MLP & 0.334 & 1.077 & 96.17 & 0.321 & 1.929 & 92.17 \\
+\hline
+OPT-W (best fixed weight) & 0.032 & 0.630 & 96.99 & 0.060 & 1.582 & 93.52 \\
+QCN-W & 0.032 & 0.674 & 97.33 & 0.062 & 1.600 & 93.91 \\
+\textbf{QAG-W} & 0.032 & 0.673 & \textbf{97.66} & \textbf{0.051} & 1.528 & \textbf{94.29} \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{Fig5.png}
+\caption{EER (left) and rank-1 identification (right) of selected fusion schemes in the four scenarios of Dataset A (top) and Dataset B (bottom). Error bars: $\pm$ 1 s.d. over 30 repetitions.}\label{fig:scen}
+\end{figure*}
+
+
+Learned static fusion was a strong baseline throughout. Logistic regression or GMM-LR was within a few hundredths of a percentage point of the best EER in every Dataset B scenario. The sum rule was competitive only when the two matchers were comparably reliable: in B2 it gave the lowest EER of all schemes (0.619\%). The quality-aware MLP was consistently worse than the linear schemes. With 560--1,125 genuine DEV comparisons, its flexibility appears to overfit.
+
+
+QAG-W gave the lowest EER in A2 (2.05\% vs. 2.82\% for the sum rule and 2.36\% for GMM-LR) and in B3 (0.051\%). It gave the highest GAR at FAR = 0.1\% in A2, A4, B2 and B4. In B4, it reduced the EER of the sum rule by 15\% (1.804\% $\rightarrow$ 1.528\%) and raised the GAR at FAR = 0.1\% from 92.31\% to 94.29\%. GMM-LR had a slightly lower EER there (1.488\%), but the difference was not significant. In B2, however, QAG-W (0.673\%) was significantly \emph{worse} than the sum rule.
+
+
+\subsection{Statistical Comparison}\label{sec:5.3}
+
+
+Table~\ref{tab:sig} reports paired comparisons of QAG-W with the main baselines. QAG-W was significantly better than the sum rule in five of the six informative scenarios and significantly worse in one (B2). It was never significantly worse than logistic regression or GMM-LR, and it was significantly better than both in A2. Against GMM-LR alone, it was also significantly better in B1 and B3. The gate itself (QAG-W vs. QCN-W) helped significantly in B3 and B4, the two partial-fingerprint scenarios of Dataset B, but not in Dataset A.
+
+
+\begin{table*}[!t]
+\caption{QAG-W versus baselines: mean EER difference in percentage points (negative favours QAG-W) and two-sided Wilcoxon p-value over 30 paired repetitions. $^{\dagger}$ significant after Holm correction ($\alpha$ = 0.05).}\label{tab:sig}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.202\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}}
+\hline
+Baseline & A2 & A4 & B1 & B2 & B3 & B4 \\
+\hline
+Sum rule (w = 0.5) & -0.768 (3.2$\times$1$0^{-6}$)$^{\dagger}$ & -0.548 (0.0042)$^{\dagger}$ & -0.028 (0.0026)$^{\dagger}$ & +0.055 (0.0041)$^{\dagger}$ & -0.082 (3.9$\times$1$0^{-6}$)$^{\dagger}$ & -0.276 (3.5$\times$1$0^{-6}$)$^{\dagger}$ \\
+Logistic regression & -0.284 (0.0002)$^{\dagger}$ & -0.636 (0.0003)$^{\dagger}$ & +0.010 (0.2985) & +0.027 (0.0757) & -0.005 (0.6847) & -0.029 (0.1903) \\
+GMM likelihood ratio & -0.306 (0.0003)$^{\dagger}$ & -0.222 (0.0762) & -0.016 (0.0123)$^{\dagger}$ & +0.018 (0.2476) & -0.006 (0.0075)$^{\dagger}$ & +0.039 (0.1949) \\
+OPT-W (best fixed weight) & -0.303 (4.2$\times$1$0^{-5}$)$^{\dagger}$ & -0.657 (0.0004)$^{\dagger}$ & +0.000 (0.1484) & +0.043 (0.0288) & -0.009 (0.0101)$^{\dagger}$ & -0.054 (0.0367) \\
+QCN-W & -0.015 (0.6871) & -0.088 (0.1981) & -0.000 (0.1644) & -0.001 (0.9307) & -0.011 (0.0007)$^{\dagger}$ & -0.073 (0.0005)$^{\dagger}$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\subsection{Sources of the Fusion Gain}\label{sec:5.4}
+
+
+Fig.~\ref{fig:gain} splits the gain over the sum rule into two parts. The \emph{static} part (OPT-W vs. sum rule, Fig.~\ref{fig:gain}a) follows the reliability imbalance between the matchers. It is large when one matcher is much better than the other (B1, B3: 47--55\% EER reduction; A2: 16\%) and vanishes when the degraded matchers are comparably reliable (A4, B2: about $-$2\%). This is expected, because a fixed weight can only correct an average imbalance, and Fig.~\ref{fig:wcurve} shows that the EER is flat over a wide range of fixed weights around the optimum.
+
+
+The \emph{adaptive} part (QCN-W or QAG-W vs. OPT-W, Fig.~\ref{fig:gain}b) behaves differently. It was large and significant in Dataset A (A2: 13\%, A4: 11\%). There, low-resolution and masked ORL faces shift the face score distribution strongly, and conditioned normalization (QCN-W) captures most of the gain. In Dataset B it came mainly from the fingerprint gate in the partial-fingerprint scenarios (B3: 15\%, B4: 3\%). The gate learned a positive coefficient on the minutia count in all 30 repetitions of both A4 and B4 (mean 0.27 and 0.16 on standardized quality), increasing the fingerprint weight for well-captured impressions (Fig.~\ref{fig:gate}). In B2, ArcFace remained comparatively robust on LFW (EER 4.71\%). Quality conditioning then estimated extra parameters without a shift worth correcting and lost 7\% against the fixed weight.
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{Fig6.png}
+\caption{Decomposition of the fusion gain in the six informative scenarios. (a) Relative EER reduction of the best fixed weight (OPT-W) over the sum rule against the reliability imbalance of the matchers. (b) Additional relative EER reduction of QCN-W and QAG-W over OPT-W; marks give the uncorrected Wilcoxon significance of QAG-W vs. OPT-W (Holm-corrected values in Table~\ref{tab:sig}).}\label{fig:gain}
+\end{figure*}
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{Fig7.png}
+\caption{Dataset B: EER as a function of a fixed fingerprint weight under global Z-score normalization (mean $\pm$ 1 s.d.). The curves are flat over a wide range around the optimum.}\label{fig:wcurve}
+\end{figure*}
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{Fig8.png}
+\caption{Per-comparison fingerprint weights learned by QAG-W in B4 (first repetition, TEST). Left: weight against pair face quality and minutia count. Right: distribution of the weights.}\label{fig:gate}
+\end{figure*}
+
+
+Normalization matters as well. With min--max, Z-score and tanh normalization, the sum rule gave B4 EERs of 1.65, 1.80 and 1.56\%. QAG-W, which brings its own normalization, gave 1.53\% regardless.
+
+
+\section{Discussion}\label{sec:6}
+
+
+\subsection{Practical Guidance}\label{sec:6.1}
+
+
+The results suggest the decision procedure in Table~\ref{tab:guide}, which uses quantities measurable on development data.
+
+
+\begin{table*}[!t]
+\caption{When to use which fusion scheme (deep face + fingerprint, score level).}\label{tab:guide}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.377\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.366\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.258\linewidth-2\tabcolsep\relax}}
+\hline
+Situation observed on DEV data & Recommended scheme & Evidence \\
+\hline
+Matchers comparably reliable, quality hardly varies & Sum rule after Z-score or tanh normalization & B2: sum rule best \\
+One matcher clearly more reliable on average & Learned static weight (OPT-W) or logistic regression & B1, B3, A2: 16--55\% gain over sum \\
+Degradation shifts one matcher's scores between comparisons (bimodal quality) & Quality-conditioned normalization (QCN-W/QAG-W) & A2, A4: 10--13\% over best fixed weight \\
+Captured fingerprint area varies strongly & Add the fingerprint quality gate (QAG-W) & B3, B4: 3--15\% over best fixed weight \\
+Joint score density well populated on DEV & GMM likelihood ratio is a strong alternative & A4, B4: not significantly different from QAG-W \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+Quality-aware weighting should therefore not be adopted by default. It pays off when the degradation acts non-uniformly across comparisons \emph{and} the affected matcher's scores move enough to be confused with impostor evidence. Both conditions can be checked before deployment: the first with a bimodality test on DEV qualities, the second by comparing condition-wise impostor statistics. When neither holds, a simpler scheme is at least as good and has fewer parameters to estimate.
+
+
+\subsection{Relation to Likelihood-ratio Fusion}\label{sec:6.2}
+
+
+GMM-LR~\cite{nandakumar2008} was the strongest static baseline and was statistically indistinguishable from QAG-W in A4, B2 and B4. Density-based fusion can absorb part of the quality effect through the shape of the joint score distribution. QAG-W offers an interpretable weighted-sum form with four gate parameters and an inspectable weight per comparison. A quality-conditioned likelihood ratio, as in the Bayesian framework of~\cite{poh2012}, is a natural next step.
+
+
+\subsection{Limitations}\label{sec:6.3}
+
+\begin{itemize}
+\item The databases are chimeric. Face and fingerprint of different people are independent by construction, so correlations between traits in real users are not modelled.
+\item The low-resolution, mask and partial-fingerprint degradations are synthetic. In particular, the different behaviour of ArcFace on ORL and on LFW under nominally identical degradations shows that results depend on how degradations interact with image content. Validation on real masked, surveillance and latent data is needed.
+\item Error rates in B1 and B3 are a few hundredths of a percent. With 1,125 genuine TEST comparisons, one genuine error corresponds to about 0.09\% FRR, so differences at this level should be read through the paired tests, not the means alone.
+\item Dataset B uses a subset of LFW (identities with at least six images). Impostor comparisons between impressions from different fingerprint sensors are easier than same-sensor impostors, which slightly favours the fingerprint matcher.
+\item The face quality cues are hand-designed for the studied degradations. Learned quality estimators~\cite{meng2021,kim2022} and stronger fingerprint matchers~\cite{cappelli2010,engelsma2021} may change the balance between modalities.
+\end{itemize}
+
+\section{Conclusion}\label{sec:7}
+
+
+We studied when quality-aware weighting improves score-level fusion of deep face (SCRFD and ArcFace) and fingerprint (FingerNet) recognizers. We used two chimeric databases, four acquisition scenarios each, fifteen fusion schemes and paired statistics over 30 repetitions. An optimized fixed weight corrects only the average reliability imbalance between matchers. Quality adaptation adds a significant gain when a degradation shifts one modality's scores between comparisons: low-resolution and masked ORL faces, and partial fingerprints. It does not help when the deep matcher stays robust, as ArcFace did on degraded LFW faces, where the sum rule was best. The reference scheme QAG-W reduced the EER of the sum rule from 2.82\% to 2.05\% and from 1.804\% to 1.528\% in the corresponding scenarios. It was never significantly worse than logistic regression or likelihood-ratio fusion, at negligible computational cost. Future work will validate the guidance on real multimodal data with natural degradations and replace hand-designed quality cues with learned estimators.
+
+
+
+\section*{Data and Code Availability}
+ORL, LFW and the FVC2000/2002/2004 databases are publicly available for research from their original providers. Only these previously collected public databases were used, and no new data were collected from human participants. All score matrices, per-repetition results and learned fusion parameters, together with the code for the matchers (including the NumPy implementation of FingerNet inference), the degradation models, the fusion schemes and the evaluation protocol, are publicly available at \url{https://github.com/css3617-lab/quality-aware-face-fingerprint-fusion}. The pre-trained InsightFace (SCRFD, ArcFace) and FingerNet weights are third-party models subject to their own licences.
+
+\section*{Acknowledgment}
+Portions of the experimental code and of the manuscript text were drafted with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all code, results and text and take full responsibility for them.
+
+\appendices\section{Classical Matchers}\label{app:classical}
+
+
+For reference, Table~\ref{tab:classical} repeats the Dataset A experiment with classical matchers. The face matcher uses uniform LBP histograms~\cite{ahonen2006}. The fingerprint matcher uses Gabor enhancement~\cite{hong1998} with crossing-number minutiae and the same local-structure matcher. In this experiment, 50\% of faces are masked in S2/S4, with no low resolution. Deep matchers lowered the best fused EER by a factor of about two to three. The pattern of gains from quality conditioning (large when face quality is bimodal) was the same.
+
+
+\begin{table}[!t]
+\caption{EER (\%) with classical matchers on Dataset A (TEST, 30 repetitions, means).}\label{tab:classical}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.357\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.161\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.161\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.161\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.161\linewidth-2\tabcolsep\relax}}
+\hline
+Method & S1 Clean & S2 Masked face & S3 Partial fp. & S4 Both \\
+\hline
+Face only & 17.19 & 25.77 & 17.19 & 25.77 \\
+Fingerprint only & 13.00 & 13.00 & 24.51 & 24.51 \\
+\hline
+Sum rule (w = 0.5) & 5.85 & 9.29 & 11.18 & 15.78 \\
+Logistic regression & 5.94 & 9.01 & 10.86 & 15.75 \\
+GMM likelihood ratio & \textbf{5.55} & 8.37 & \textbf{9.59} & 14.46 \\
+OPT-W (best fixed weight) & 6.02 & 9.05 & 11.00 & 15.84 \\
+QCN-W & 6.23 & 6.62 & 10.88 & 11.03 \\
+\textbf{QAG-W} & 6.35 & \textbf{6.57} & 10.36 & \textbf{10.68} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{thebibliography}{00}
+
+\bibitem{jain2004} A. K. Jain, A. Ross, and S. Prabhakar, ``An introduction to biometric recognition,'' \emph{IEEE Trans. Circuits Syst. Video Technol.}, vol.~14, no.~1, pp.~4--20, 2004.
+
+\bibitem{ross2003} A. Ross and A. Jain, ``Information fusion in biometrics,'' \emph{Pattern Recognit. Lett.}, vol.~24, no.~13, pp.~2115--2125, 2003.
+
+\bibitem{kittler1998} J. Kittler, M. Hatef, R. P. W. Duin, and J. Matas, ``On combining classifiers,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~20, no.~3, pp.~226--239, 1998.
+
+\bibitem{snelick2005} R. Snelick, U. Uludag, A. Mink, M. Indovina, and A. Jain, ``Large-scale evaluation of multimodal biometric authentication using state-of-the-art systems,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~27, no.~3, pp.~450--455, 2005.
+
+\bibitem{nandakumar2008} K. Nandakumar, Y. Chen, S. C. Dass, and A. K. Jain, ``Likelihood ratio-based biometric score fusion,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~30, no.~2, pp.~342--347, 2008.
+
+\bibitem{fierrez2005} J. Fierrez-Aguilar, J. Ortega-Garcia, J. Gonzalez-Rodriguez, and J. Bigun, ``Discriminative multimodal biometric authentication based on quality measures,'' \emph{Pattern Recognit.}, vol.~38, no.~5, pp.~777--779, 2005.
+
+\bibitem{kittler2007} J. Kittler, N. Poh, O. Fatukasi, K. Messer, K. Kryszczuk, J. Richiardi, and A. Drygajlo, ``Quality dependent fusion of intramodal and multimodal biometric experts,'' in \emph{Proc. SPIE 6539, Biometric Technology for Human Identification IV}, 2007, Art. no.~653903.
+
+\bibitem{poh2009} N. Poh, T. Bourlai, J. Kittler, L. Allano, F. Alonso-Fernandez, O. Ambekar, \emph{et al.}, ``Benchmarking quality-dependent and cost-sensitive score-level multimodal biometric fusion algorithms,'' \emph{IEEE Trans. Inf. Forensics Security}, vol.~4, no.~4, pp.~849--866, 2009.
+
+\bibitem{poh2010} N. Poh, J. Kittler, and T. Bourlai, ``Quality-based score normalization with device qualitative information for multimodal biometric fusion,'' \emph{IEEE Trans. Syst., Man, Cybern. A, Syst. Humans}, vol.~40, no.~3, pp.~539--554, 2010.
+
+\bibitem{poh2012} N. Poh and J. Kittler, ``A unified framework for biometric expert fusion incorporating quality measures,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~34, no.~1, pp.~3--18, 2012.
+
+\bibitem{wang2021} M. Wang and W. Deng, ``Deep face recognition: A survey,'' \emph{Neurocomputing}, vol.~429, pp.~215--244, 2021.
+
+\bibitem{damer2020} N. Damer, J. H. Grebe, C. Chen, F. Boutros, F. Kirchbuchner, and A. Kuijper, ``The effect of wearing a mask on face recognition performance: An exploratory study,'' in \emph{Proc. Int. Conf. Biometrics Special Interest Group (BIOSIG)}, 2020, pp.~1--6.
+
+\bibitem{soleymani2018} S. Soleymani, A. Dabouei, H. Kazemi, J. Dawson, and N. M. Nasrabadi, ``Multi-level feature abstraction from convolutional neural networks for multimodal biometric identification,'' in \emph{Proc. 24th Int. Conf. Pattern Recognit. (ICPR)}, 2018.
+
+\bibitem{shinde2023} K. Shinde and C. Kayte, ``Multimodal deep learning based score level fusion using face and fingerprint,'' in \emph{Proc. 1st Int. Conf. Advances in Computer Vision and Artificial Intelligence Technologies (ACVAIT 2022), Atlantis Press}, 2023, doi: 10.2991/978-94-6463-196-8\_13.
+
+\bibitem{guo2022} J. Guo, J. Deng, A. Lattas, and S. Zafeiriou, ``Sample and computation redistribution for efficient face detection,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2022.
+
+\bibitem{deng2019} J. Deng, J. Guo, N. Xue, and S. Zafeiriou, ``ArcFace: Additive angular margin loss for deep face recognition,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2019, pp.~4690--4699.
+
+\bibitem{tang2017} Y. Tang, F. Gao, J. Feng, and Y. Liu, ``FingerNet: An unified deep network for fingerprint minutiae extraction,'' in \emph{Proc. IEEE Int. Joint Conf. Biometrics (IJCB)}, 2017, pp.~108--116.
+
+\bibitem{jain2005} A. Jain, K. Nandakumar, and A. Ross, ``Score normalization in multimodal biometric systems,'' \emph{Pattern Recognit.}, vol.~38, no.~12, pp.~2270--2285, 2005.
+
+\bibitem{grother2007} P. Grother and E. Tabassi, ``Performance of biometric quality measures,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~29, no.~4, pp.~531--543, 2007.
+
+\bibitem{zhu2021} Z. Zhu, G. Huang, J. Deng, Y. Ye, J. Huang, X. Chen, \emph{et al.}, ``WebFace260M: A benchmark unveiling the power of million-scale deep face recognition,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2021, pp.~10492--10502.
+
+\bibitem{meng2021} Q. Meng, S. Zhao, Z. Huang, and F. Zhou, ``MagFace: A universal representation for face recognition and quality assessment,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2021, pp.~14225--14234.
+
+\bibitem{kim2022} M. Kim, A. K. Jain, and X. Liu, ``AdaFace: Quality adaptive margin for face recognition,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2022, pp.~18750--18759.
+
+\bibitem{engelsma2021} J. J. Engelsma, K. Cao, and A. K. Jain, ``Learning a fixed-length fingerprint representation,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~43, no.~6, pp.~1981--1997, 2021.
+
+\bibitem{jiang2000} X. Jiang and W.-Y. Yau, ``Fingerprint minutiae matching based on the local and global structures,'' in \emph{Proc. 15th Int. Conf. Pattern Recognit. (ICPR)}, vol.~2, 2000, pp.~1038--1041.
+
+\bibitem{cappelli2010} R. Cappelli, M. Ferrara, and D. Maltoni, ``Minutia cylinder-code: A new representation and matching technique for fingerprint recognition,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~32, no.~12, pp.~2128--2141, 2010.
+
+\bibitem{detone2018} D. DeTone, T. Malisiewicz, and A. Rabinovich, ``SuperPoint: Self-supervised interest point detection and description,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. Workshops (CVPRW)}, 2018, pp.~224--236.
+
+\bibitem{lindenberger2023} P. Lindenberger, P.-E. Sarlin, and M. Pollefeys, ``LightGlue: Local feature matching at light speed,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2023, pp.~17627--17638.
+
+\bibitem{ashman1994} K. M. Ashman, C. M. Bird, and S. E. Zepf, ``Detecting bimodality in astronomical datasets,'' \emph{Astron. J.}, vol.~108, pp.~2348--2361, 1994.
+
+\bibitem{samaria1994} F. S. Samaria and A. C. Harter, ``Parameterisation of a stochastic model for human face identification,'' in \emph{Proc. 2nd IEEE Workshop Appl. Comput. Vis. (WACV)}, 1994, pp.~138--142.
+
+\bibitem{maio2002} D. Maio, D. Maltoni, R. Cappelli, J. L. Wayman, and A. K. Jain, ``FVC2002: Second fingerprint verification competition,'' in \emph{Proc. 16th Int. Conf. Pattern Recognit. (ICPR)}, vol.~3, 2002, pp.~811--814.
+
+\bibitem{huang2007} G. B. Huang, M. Ramesh, T. Berg, and E. Learned-Miller, ``Labeled Faces in the Wild: A database for studying face recognition in unconstrained environments,'' Univ. Massachusetts, Amherst, Tech. Rep. 07-49, 2007.
+
+\bibitem{huang2012} G. B. Huang, M. Mattar, H. Lee, and E. Learned-Miller, ``Learning to align from scratch,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NIPS)}, 2012, pp.~764--772.
+
+\bibitem{maio2000} D. Maio, D. Maltoni, R. Cappelli, J. L. Wayman, and A. K. Jain, ``FVC2000: Fingerprint verification competition,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~24, no.~3, pp.~402--412, 2002.
+
+\bibitem{maio2004} D. Maio, D. Maltoni, R. Cappelli, J. L. Wayman, and A. K. Jain, ``FVC2004: Third fingerprint verification competition,'' in \emph{Proc. Int. Conf. Biometric Authentication (ICBA)}, LNCS 3072, 2004, pp.~1--7.
+
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2, pp.~65--70, 1979.
+
+\bibitem{ahonen2006} T. Ahonen, A. Hadid, and M. Pietik\"{a}inen, ``Face description with local binary patterns: Application to face recognition,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~28, no.~12, pp.~2037--2041, 2006.
+
+\bibitem{hong1998} L. Hong, Y. Wan, and A. Jain, ``Fingerprint image enhancement: Algorithm and performance evaluation,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~20, no.~8, pp.~777--789, 1998.
+
+\end{thebibliography}
+
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{bio_cho.jpeg}}]{Seongsoo Cho} received the Ph.D. degree in electronic engineering from Kwangwoon University, Seoul, South Korea, in 2010, specializing in ICT convergence technology with a focus on image processing applications. He was a Research Professor with Kwangwoon University from 2013 to 2014, and subsequently held faculty positions with Mokpo National University (2014--2016), Soongsil University (2016--2023), and Shinhan University (2023--2024). Since 2025, he has been a Professor with Hansung University, Seoul. He also serves as the Representative of ICT-AES. His research interests include artificial intelligence and its applications, image processing and pattern recognition, optimization algorithms, computer and wireless sensor networks, digital content, ubiquitous computing, mobile robotics and control systems, IoT devices and systems, ICT convergence technologies, and computing security.
+\end{IEEEbiography}
+
+\begin{IEEEbiographynophoto}{Joonik Kong} [Biography to be completed by the author: degrees, positions, and research interests. A photograph is required for IEEE Access; replace this block with an IEEEbiography block that includes the photo file.] He is with the Department of Computer Software, Induk University, Seoul, Republic of Korea.
+\end{IEEEbiographynophoto}
+
+
+\EOD
+
+\end{document}

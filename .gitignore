@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+data_v2/
+models/*
+!models/orl_mean_landmarks.npy
+results*/**/pooled_test_scores*.npz
+results_v2/cache/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
