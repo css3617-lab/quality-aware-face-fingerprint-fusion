@@ -6,7 +6,7 @@ authors:
     given-names: Seongsoo
     affiliation: Hansung University
   - family-names: Kong
-    given-names: Joonik
+    given-names: Joon-Ik
     affiliation: Induk University
 license: MIT
 repository-code: "https://github.com/css3617-lab/quality-aware-face-fingerprint-fusion"
@@ -17,7 +17,7 @@ preferred-citation:
     - family-names: Cho
       given-names: Seongsoo
     - family-names: Kong
-      given-names: Joonik
+      given-names: Joon-Ik
   journal: "IEEE Access"
   year: 2026
   notes: "Submitted"

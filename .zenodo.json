@@ -1,0 +1,16 @@
+{
+  "title": "Quality-aware weighting in score-level fusion of deep face and fingerprint recognizers: code, score matrices and results",
+  "upload_type": "software",
+  "description": "<p>Code, full score matrices, per-repetition results, significance tests and figures for the study \"Conditions for Effective Quality-Aware Weighting in Score-Level Fusion of Deep Face and Fingerprint Recognizers under Degraded Acquisition\" (S. Cho and J.-I. Kong, submitted to IEEE Access). An ArcFace face recognizer and a FingerNet-based minutiae matcher are fused at score level with fifteen schemes, including the proposed quality-aware gated weighting (QAG-W), on two chimeric databases (ORL x FVC2002 DB3_A; LFW x FVC2000/2002/2004) under four acquisition scenarios with 30 subject-disjoint DEV/TEST repetitions. Third-party databases and pre-trained weights are not redistributed; see README for sources.</p>",
+  "creators": [
+    {"name": "Cho, Seongsoo", "affiliation": "Hansung University"},
+    {"name": "Kong, Joon-Ik", "affiliation": "Induk University"}
+  ],
+  "keywords": ["biometrics", "multimodal biometrics", "score-level fusion", "sample quality", "face recognition", "fingerprint recognition", "deep learning"],
+  "license": "MIT",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "grants": [],
+  "notes": "This work was supported by the Seoul R&BD Program (CY260173) funded by the Seoul Metropolitan Government (Seoul Business Agency, SBA)."
+}

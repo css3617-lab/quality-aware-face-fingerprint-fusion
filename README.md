@@ -2,7 +2,7 @@
 
 Code, score matrices and results for the paper
 
-> S. Cho and J. Kong, "Conditions for Effective Quality-Aware Weighting in Score-Level Fusion of Deep Face and
+> S. Cho and J.-I. Kong, "Conditions for Effective Quality-Aware Weighting in Score-Level Fusion of Deep Face and
 > Fingerprint Recognizers under Degraded Acquisition," submitted to *IEEE Access*, 2026.
 
 The study fuses an ArcFace face recognizer (SCRFD detection + ArcFace R50) with a FingerNet-based minutiae matcher
