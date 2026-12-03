@@ -39,25 +39,31 @@ def save(fig, name):
 
 
 def fig_det():
+    """DET curves averaged over repetitions at fixed FAR values (FRR averaged across the 30 TEST sets)."""
     meths = ["Face only", "Fingerprint only", "SUM (w=0.5)", "Logistic Reg.", "GMM-LR", "OPT-W", "QAG-W (proposed)"]
     fig, axs = plt.subplots(1, 4, figsize=(13.5, 3.9), sharey=True)
     lo, hi = norm.ppf(5e-5), norm.ppf(0.5)
+    far_grid = np.logspace(np.log10(5e-5), np.log10(0.5), 120)
     for a, (base, sc, title) in zip(axs, PANELS):
         d = np.load(os.path.join(ROOT, base, sc, "pooled_test_scores_zscore.npz"))
         for m in meths:
             y, s = d[f"{m}__y"].astype(bool), d[f"{m}__s"]
-            fpr, tpr, _ = roc_curve(y, s)
-            fnr = 1 - tpr
-            k = (fpr > 0) & (fnr > 0)
-            a.plot(norm.ppf(fpr[k]), norm.ppf(fnr[k]), color=COL[m], lw=2.2 if "QAG" in m else 1.5,
+            n = len(y) // 30
+            frr = []
+            for r in range(30):
+                fpr, tpr, _ = roc_curve(y[r * n:(r + 1) * n], s[r * n:(r + 1) * n])
+                frr.append(np.interp(far_grid, fpr, 1 - tpr))
+            f = np.mean(frr, 0)
+            k = (f > 0)
+            a.plot(norm.ppf(far_grid[k]), norm.ppf(np.clip(f[k], 1e-6, 1)), color=COL[m], lw=2.2 if "QAG" in m else 1.5,
                    ls="--" if m in ("Face only", "Fingerprint only") else "-", label=LBL[m])
         a.plot([lo, hi], [lo, hi], color="#d0cfca", lw=0.8, zorder=0)
-        a.set_xlim(lo, hi), a.set_ylim(lo, hi)
+        a.set_xlim(lo, hi), a.set_ylim(norm.ppf(1e-4), hi)
         a.set_xticks(norm.ppf(TICKS)), a.set_xticklabels(TLAB)
         a.set_yticks(norm.ppf(TICKS)), a.set_yticklabels(TLAB)
         a.grid(True), a.set_title(title, fontsize=10)
         a.set_xlabel("FAR (%)")
-    axs[0].set_ylabel("FRR (%)")
+    axs[0].set_ylabel("FRR (%), mean over 30 TEST sets")
     axs[-1].legend(loc="upper left", bbox_to_anchor=(1.02, 1.0), frameon=False, fontsize=8.5)
     fig.tight_layout()
     save(fig, "Fig_DET.png")

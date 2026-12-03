@@ -21,6 +21,7 @@ quality-conditioned Z-normalization with a logistic gate on pair-level sample qu
 | `results/` | Dataset A (ORL x FVC2002 DB3_A, 40 subjects). `scores_*.npz` and `deep/scores_*.npz` are the full score matrices; scenario folders `D1`–`D4` (deep recognizers, paper A1–A4) and `S1`–`S4` (classical matchers, paper Appendix A). |
 | `results_v2/` | Dataset B (LFW x FVC2000/2002/2004, 150 subjects). Score matrices plus scenario folders `V1`–`V4` (paper B1–B4), gain decomposition tables and English figures. |
 | `results_extra/` | Further experiments of Section 6 of the paper: ablation (`e1_ablation_all.csv`), DEV-size learning curves (`e2_devsize_all.csv`), quality strata (`e3_strata_all.csv`), cross-database transfer (`e4_transfer_all.csv`), gate regularization (`e5_l2_all.csv`), fusion cost (`e6_cost_B4.csv`), all quoted numbers (`extra_numbers.json`) and figures. |
+| `results_extra/` (revision) | `e7_bssr1_all.csv` (real multimodal scores, NIST BSSR1), `e8_qbaselines_all.csv` (quality-based likelihood-ratio fusion, logistic regression with quality interactions, embedding-norm face quality), `e9_selection_all.csv` (scheme selection by cross-validation on DEV), `stats_corrected.json` (Wilcoxon and corrected resampled t-test with Holm correction). |
 | `paper/` | LaTeX source of the manuscript (`main.tex`) and its figures. Compile with the official IEEE Access template (`ieeeaccess.cls`), which is not redistributed here. |
 | `models/orl_mean_landmarks.npy` | Mean 5-point landmarks used when SCRFD finds no face on an ORL image. |
 
@@ -79,6 +80,15 @@ python code/analysis_existing.py
 python code/make_figures_extra.py
 ```
 
+**Revision experiments (real multimodal scores, new baselines, corrected statistics):**
+
+```bash
+python code/convert_bssr1.py data_bssr1/bssr1.zip        # NIST BSSR1, see the table below
+python code/bssr1_experiment.py
+bash code/run_rev.sh 1 & bash code/run_rev.sh 2           # quality-based baselines + DEV-only selection
+python code/stats_corrected.py && python code/rev_summary.py
+```
+
 ## Third-party data and models (not redistributed)
 
 The databases and pre-trained weights are subject to their providers' licences and must be obtained from them.
@@ -89,6 +99,7 @@ The databases and pre-trained weights are subject to their providers' licences a
 | FVC2002 DB3_A | `data/fingerprint/FVC2002_DB3_A/{1..100}_{1..8}.tif` | http://bias.csr.unibo.it/fvc2002/ |
 | LFW (deep-funneled) | `data_v2/face/LFW_deepfunneled/<identity>/*.jpg` | http://vis-www.cs.umass.edu/lfw/ |
 | FVC2000 DB1–3_B, FVC2002 DB3_B, FVC2004 DB1–4_B | `data_v2/fingerprint/<DB>/{101..110}_{1..8}.tif` | http://bias.csr.unibo.it/fvc2000/ , /fvc2002/ , /fvc2004/ |
+| NIST BSSR1 (Set 1, face and fingerprint scores of the same 517 people) | `data_bssr1/bssr1.zip` | https://www.nist.gov/itl/iad/btg/nist-biometric-scores-set-bssr1 (MD5 43f40a6383c8b7a485f17dcfc98ad7bb) |
 | InsightFace `buffalo_l` (SCRFD `det_10g.onnx`, ArcFace `w600k_r50.onnx`) | `models/insightface/` | https://github.com/deepinsight/insightface (non-commercial research use) |
 | FingerNet weights (`fingernet.pth`) | `models/` | https://github.com/592692070/FingerNet (original), PyTorch port: https://github.com/andreigor/FingerNet-Pytorch-Tensorflow |
 
