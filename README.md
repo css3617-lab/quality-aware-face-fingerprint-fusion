@@ -1,5 +1,7 @@
 # Quality-Aware Weighting in Score-Level Fusion of Deep Face and Fingerprint Recognizers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24768153.svg)](https://doi.org/10.5281/zenodo.24768153)
+
 Code, score matrices and results for the paper
 
 > S. Cho and J.-I. Kong, "Conditions for Effective Quality-Aware Weighting in Score-Level Fusion of Deep Face and
@@ -86,4 +88,6 @@ third-party databases and models.
 
 ## Citation
 
-If you use this repository, please cite the paper (see `CITATION.cff`).
+If you use this repository, please cite the paper (see `CITATION.cff`) and the archived release:
+
+> S. Cho and J.-I. Kong, *Quality-aware weighting in score-level fusion of deep face and fingerprint recognizers: code, score matrices and results*, version 1.0.0, Zenodo, 2026. doi: [10.5281/zenodo.24768153](https://doi.org/10.5281/zenodo.24768153)

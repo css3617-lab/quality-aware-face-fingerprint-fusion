@@ -9,6 +9,8 @@ authors:
     given-names: Joon-Ik
     affiliation: Induk University
 license: MIT
+doi: "10.5281/zenodo.24768153"
+version: "1.0.0"
 repository-code: "https://github.com/css3617-lab/quality-aware-face-fingerprint-fusion"
 preferred-citation:
   type: article
