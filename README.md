@@ -20,6 +20,7 @@ quality-conditioned Z-normalization with a logistic gate on pair-level sample qu
 | `code_v2/` | Dataset B pipeline: in-the-wild faces (LFW) and multi-sensor fingerprints (`run_v2.py`), degradations (`degrade_v2.py`), quality measures (`quality.py`). |
 | `results/` | Dataset A (ORL x FVC2002 DB3_A, 40 subjects). `scores_*.npz` and `deep/scores_*.npz` are the full score matrices; scenario folders `D1`–`D4` (deep recognizers, paper A1–A4) and `S1`–`S4` (classical matchers, paper Appendix A). |
 | `results_v2/` | Dataset B (LFW x FVC2000/2002/2004, 150 subjects). Score matrices plus scenario folders `V1`–`V4` (paper B1–B4), gain decomposition tables and English figures. |
+| `results_extra/` | Further experiments of Section 6 of the paper: ablation (`e1_ablation_all.csv`), DEV-size learning curves (`e2_devsize_all.csv`), quality strata (`e3_strata_all.csv`), cross-database transfer (`e4_transfer_all.csv`), gate regularization (`e5_l2_all.csv`), fusion cost (`e6_cost_B4.csv`), all quoted numbers (`extra_numbers.json`) and figures. |
 | `paper/` | LaTeX source of the manuscript (`main.tex`) and its figures. Compile with the official IEEE Access template (`ieeeaccess.cls`), which is not redistributed here. |
 | `models/orl_mean_landmarks.npy` | Mean 5-point landmarks used when SCRFD finds no face on an ORL image. |
 
@@ -67,6 +68,16 @@ python code_v2/run_v2.py assemble
 ```
 
 All random choices (chimeric pairing, DEV/TEST split, degradations) are seeded.
+
+**Further experiments (Section 6, from the included score matrices, about 1.5 h on two CPU cores):**
+
+```bash
+bash code/run_extra.sh 1 & bash code/run_extra.sh 2   # resumable; each job writes its own CSV
+python code/extra_experiments.py merge
+python code/summarize_extra.py
+python code/analysis_existing.py
+python code/make_figures_extra.py
+```
 
 ## Third-party data and models (not redistributed)
 

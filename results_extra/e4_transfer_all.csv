@@ -1,0 +1,721 @@
+source,target,rep,method,EER
+A1,B1,0,"SUM (Z, source stats)",0.073073073073073
+A1,B1,0,OPT-W (transferred),0.01001001001001
+A1,B1,0,QAG-W (transferred),0.005005005005005
+B1,A1,0,"SUM (Z, source stats)",0.0
+B1,A1,0,OPT-W (transferred),0.0
+B1,A1,0,QAG-W (transferred),0.0
+A1,B1,1,"SUM (Z, source stats)",0.077077077077077
+A1,B1,1,OPT-W (transferred),0.055055055055055
+A1,B1,1,QAG-W (transferred),0.021021021021021
+B1,A1,1,"SUM (Z, source stats)",0.0
+B1,A1,1,OPT-W (transferred),0.0
+B1,A1,1,QAG-W (transferred),0.0
+A1,B1,2,"SUM (Z, source stats)",0.077077077077077
+A1,B1,2,OPT-W (transferred),0.026026026026026
+A1,B1,2,QAG-W (transferred),0.005005005005005
+B1,A1,2,"SUM (Z, source stats)",0.0
+B1,A1,2,OPT-W (transferred),0.0
+B1,A1,2,QAG-W (transferred),0.0
+A1,B1,3,"SUM (Z, source stats)",0.058058058058058
+A1,B1,3,OPT-W (transferred),0.029029029029029
+A1,B1,3,QAG-W (transferred),0.01001001001001
+B1,A1,3,"SUM (Z, source stats)",0.0
+B1,A1,3,OPT-W (transferred),0.0
+B1,A1,3,QAG-W (transferred),0.0
+A1,B1,4,"SUM (Z, source stats)",0.025025025025025
+A1,B1,4,OPT-W (transferred),0.004004004004004
+A1,B1,4,QAG-W (transferred),0.009009009009009
+B1,A1,4,"SUM (Z, source stats)",0.0
+B1,A1,4,OPT-W (transferred),0.0
+B1,A1,4,QAG-W (transferred),0.0
+A1,B1,5,"SUM (Z, source stats)",0.007007007007007
+A1,B1,5,OPT-W (transferred),0.0
+A1,B1,5,QAG-W (transferred),0.0
+B1,A1,5,"SUM (Z, source stats)",0.0
+B1,A1,5,OPT-W (transferred),0.0
+B1,A1,5,QAG-W (transferred),0.0
+A1,B1,6,"SUM (Z, source stats)",0.029029029029029
+A1,B1,6,OPT-W (transferred),0.024024024024024
+A1,B1,6,QAG-W (transferred),0.0888888888888939
+B1,A1,6,"SUM (Z, source stats)",0.0
+B1,A1,6,OPT-W (transferred),0.0
+B1,A1,6,QAG-W (transferred),0.0
+A1,B1,7,"SUM (Z, source stats)",0.044044044044044
+A1,B1,7,OPT-W (transferred),0.001001001001001
+A1,B1,7,QAG-W (transferred),0.075075075075075
+B1,A1,7,"SUM (Z, source stats)",0.0
+B1,A1,7,OPT-W (transferred),0.0
+B1,A1,7,QAG-W (transferred),0.0
+A1,B1,8,"SUM (Z, source stats)",0.044044044044044
+A1,B1,8,OPT-W (transferred),0.0
+A1,B1,8,QAG-W (transferred),0.0
+B1,A1,8,"SUM (Z, source stats)",0.0
+B1,A1,8,OPT-W (transferred),0.0
+B1,A1,8,QAG-W (transferred),0.0
+A1,B1,9,"SUM (Z, source stats)",0.065065065065065
+A1,B1,9,OPT-W (transferred),0.03003003003003
+A1,B1,9,QAG-W (transferred),0.0
+B1,A1,9,"SUM (Z, source stats)",0.0
+B1,A1,9,OPT-W (transferred),0.0
+B1,A1,9,QAG-W (transferred),0.0
+A2,B2,0,"SUM (Z, source stats)",0.7111111111111068
+A2,B2,0,OPT-W (transferred),1.066666666666671
+A2,B2,0,QAG-W (transferred),1.155555555555554
+B2,A2,0,"SUM (Z, source stats)",2.3214285714285743
+B2,A2,0,OPT-W (transferred),2.245065789473684
+B2,A2,0,QAG-W (transferred),1.8338815789473688
+A2,B2,1,"SUM (Z, source stats)",0.622222222222224
+A2,B2,1,OPT-W (transferred),1.244444444444448
+A2,B2,1,QAG-W (transferred),1.066666666666671
+B2,A2,1,"SUM (Z, source stats)",1.4285714285714235
+B2,A2,1,OPT-W (transferred),1.4285714285714235
+B2,A2,1,QAG-W (transferred),1.3898026315789471
+A2,B2,2,"SUM (Z, source stats)",0.905905905905906
+A2,B2,2,OPT-W (transferred),0.8648648648648649
+A2,B2,2,QAG-W (transferred),1.066666666666671
+B2,A2,2,"SUM (Z, source stats)",1.9078947368421053
+B2,A2,2,OPT-W (transferred),1.7857142857142905
+B2,A2,2,QAG-W (transferred),1.7857142857142905
+A2,B2,3,"SUM (Z, source stats)",0.3555555555555534
+A2,B2,3,OPT-W (transferred),0.622222222222224
+A2,B2,3,QAG-W (transferred),0.7111111111111068
+B2,A2,3,"SUM (Z, source stats)",2.857142857142858
+B2,A2,3,OPT-W (transferred),3.511513157894737
+B2,A2,3,QAG-W (transferred),2.500000000000002
+A2,B2,4,"SUM (Z, source stats)",0.5333333333333301
+A2,B2,4,OPT-W (transferred),0.8888888888888835
+A2,B2,4,QAG-W (transferred),1.066666666666671
+B2,A2,4,"SUM (Z, source stats)",2.857142857142858
+B2,A2,4,OPT-W (transferred),3.035714285714286
+B2,A2,4,QAG-W (transferred),2.67857142857143
+A2,B2,5,"SUM (Z, source stats)",0.3463463463463463
+A2,B2,5,OPT-W (transferred),0.5333333333333301
+A2,B2,5,QAG-W (transferred),0.6866866866866866
+B2,A2,5,"SUM (Z, source stats)",2.1428571428571463
+B2,A2,5,OPT-W (transferred),2.3766447368421053
+B2,A2,5,QAG-W (transferred),1.7857142857142905
+A2,B2,6,"SUM (Z, source stats)",0.3555555555555534
+A2,B2,6,OPT-W (transferred),0.622222222222224
+A2,B2,6,QAG-W (transferred),0.8888888888888835
+B2,A2,6,"SUM (Z, source stats)",3.519736842105263
+B2,A2,6,OPT-W (transferred),3.57142857142857
+B2,A2,6,QAG-W (transferred),2.705592105263158
+A2,B2,7,"SUM (Z, source stats)",0.5375375375375375
+A2,B2,7,OPT-W (transferred),0.9777777777777774
+A2,B2,7,QAG-W (transferred),1.2422422422422423
+B2,A2,7,"SUM (Z, source stats)",2.3214285714285743
+B2,A2,7,OPT-W (transferred),2.3214285714285743
+B2,A2,7,QAG-W (transferred),2.2121710526315788
+A2,B2,8,"SUM (Z, source stats)",0.6056056056056056
+A2,B2,8,OPT-W (transferred),0.8888888888888835
+A2,B2,8,QAG-W (transferred),0.911911911911912
+B2,A2,8,"SUM (Z, source stats)",2.67857142857143
+B2,A2,8,OPT-W (transferred),2.3601973684210527
+B2,A2,8,QAG-W (transferred),2.500000000000002
+A2,B2,9,"SUM (Z, source stats)",0.5155155155155156
+A2,B2,9,OPT-W (transferred),1.5605605605605606
+A2,B2,9,QAG-W (transferred),1.006006006006006
+B2,A2,9,"SUM (Z, source stats)",3.52796052631579
+B2,A2,9,OPT-W (transferred),3.585526315789474
+B2,A2,9,QAG-W (transferred),3.083881578947368
+A3,B3,0,"SUM (Z, source stats)",0.1021021021021021
+A3,B3,0,OPT-W (transferred),0.049049049049049
+A3,B3,0,QAG-W (transferred),0.1777777777777767
+B3,A3,0,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,0,OPT-W (transferred),0.0
+B3,A3,0,QAG-W (transferred),0.0
+A3,B3,1,"SUM (Z, source stats)",0.2102102102102102
+A3,B3,1,OPT-W (transferred),0.0888888888888939
+A3,B3,1,QAG-W (transferred),0.0888888888888939
+B3,A3,1,"SUM (Z, source stats)",0.0328947368421052
+B3,A3,1,OPT-W (transferred),0.0
+B3,A3,1,QAG-W (transferred),0.0
+A3,B3,2,"SUM (Z, source stats)",0.0990990990990991
+A3,B3,2,OPT-W (transferred),0.005005005005005
+A3,B3,2,QAG-W (transferred),0.009009009009009
+B3,A3,2,"SUM (Z, source stats)",0.0
+B3,A3,2,OPT-W (transferred),0.0
+B3,A3,2,QAG-W (transferred),0.0
+A3,B3,3,"SUM (Z, source stats)",0.1301301301301301
+A3,B3,3,OPT-W (transferred),0.001001001001001
+A3,B3,3,QAG-W (transferred),0.052052052052052
+B3,A3,3,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,3,OPT-W (transferred),0.0
+B3,A3,3,QAG-W (transferred),0.0
+A3,B3,4,"SUM (Z, source stats)",0.2102102102102102
+A3,B3,4,OPT-W (transferred),0.035035035035035
+A3,B3,4,QAG-W (transferred),0.026026026026026
+B3,A3,4,"SUM (Z, source stats)",0.0164473684210526
+B3,A3,4,OPT-W (transferred),0.0
+B3,A3,4,QAG-W (transferred),0.0
+A3,B3,5,"SUM (Z, source stats)",0.1321321321321321
+A3,B3,5,OPT-W (transferred),0.0
+A3,B3,5,QAG-W (transferred),0.0888888888888939
+B3,A3,5,"SUM (Z, source stats)",0.0493421052631578
+B3,A3,5,OPT-W (transferred),0.0
+B3,A3,5,QAG-W (transferred),0.0
+A3,B3,6,"SUM (Z, source stats)",0.1171171171171171
+A3,B3,6,OPT-W (transferred),0.0888888888888939
+A3,B3,6,QAG-W (transferred),0.0888888888888939
+B3,A3,6,"SUM (Z, source stats)",0.0246710526315789
+B3,A3,6,OPT-W (transferred),0.0
+B3,A3,6,QAG-W (transferred),0.0
+A3,B3,7,"SUM (Z, source stats)",0.1161161161161161
+A3,B3,7,OPT-W (transferred),0.002002002002002
+A3,B3,7,QAG-W (transferred),0.1571571571571571
+B3,A3,7,"SUM (Z, source stats)",0.0
+B3,A3,7,OPT-W (transferred),0.0
+B3,A3,7,QAG-W (transferred),0.0
+A3,B3,8,"SUM (Z, source stats)",0.2666666666666706
+A3,B3,8,OPT-W (transferred),0.05005005005005
+A3,B3,8,QAG-W (transferred),0.1777777777777767
+B3,A3,8,"SUM (Z, source stats)",0.0657894736842105
+B3,A3,8,OPT-W (transferred),0.0
+B3,A3,8,QAG-W (transferred),0.0
+A3,B3,9,"SUM (Z, source stats)",0.1631631631631631
+A3,B3,9,OPT-W (transferred),0.054054054054054
+A3,B3,9,QAG-W (transferred),0.0888888888888939
+B3,A3,9,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,9,OPT-W (transferred),0.0
+B3,A3,9,QAG-W (transferred),0.0
+A4,B4,0,"SUM (Z, source stats)",1.6000000000000014
+A4,B4,0,OPT-W (transferred),1.6000000000000014
+A4,B4,0,QAG-W (transferred),2.222222222222225
+B4,A4,0,"SUM (Z, source stats)",5.714285714285716
+B4,A4,0,OPT-W (transferred),5.892857142857144
+B4,A4,0,QAG-W (transferred),4.432565789473684
+A4,B4,1,"SUM (Z, source stats)",1.7487487487487487
+A4,B4,1,OPT-W (transferred),2.0444444444444487
+A4,B4,1,QAG-W (transferred),2.577777777777779
+B4,A4,1,"SUM (Z, source stats)",3.749999999999998
+B4,A4,1,OPT-W (transferred),3.392857142857142
+B4,A4,1,QAG-W (transferred),2.787828947368421
+A4,B4,2,"SUM (Z, source stats)",2.0444444444444487
+A4,B4,2,OPT-W (transferred),2.0444444444444487
+A4,B4,2,QAG-W (transferred),3.111111111111109
+B4,A4,2,"SUM (Z, source stats)",5.892857142857144
+B4,A4,2,OPT-W (transferred),5.714285714285716
+B4,A4,2,QAG-W (transferred),4.646381578947369
+A4,B4,3,"SUM (Z, source stats)",1.3333333333333308
+A4,B4,3,OPT-W (transferred),1.3333333333333308
+A4,B4,3,QAG-W (transferred),1.7407407407407407
+B4,A4,3,"SUM (Z, source stats)",5.892857142857144
+B4,A4,3,OPT-W (transferred),6.071428571428572
+B4,A4,3,QAG-W (transferred),5.535714285714288
+A4,B4,4,"SUM (Z, source stats)",1.777777777777778
+A4,B4,4,OPT-W (transferred),1.5111111111111075
+A4,B4,4,QAG-W (transferred),2.7555555555555555
+B4,A4,4,"SUM (Z, source stats)",7.14285714285714
+B4,A4,4,OPT-W (transferred),7.105263157894736
+B4,A4,4,QAG-W (transferred),6.899671052631579
+A4,B4,5,"SUM (Z, source stats)",1.777777777777778
+A4,B4,5,OPT-W (transferred),2.0444444444444487
+A4,B4,5,QAG-W (transferred),2.4024024024024024
+B4,A4,5,"SUM (Z, source stats)",4.481907894736842
+B4,A4,5,OPT-W (transferred),4.481907894736842
+B4,A4,5,QAG-W (transferred),4.161184210526316
+A4,B4,6,"SUM (Z, source stats)",1.6000000000000014
+A4,B4,6,OPT-W (transferred),1.4222222222222247
+A4,B4,6,QAG-W (transferred),2.400000000000002
+B4,A4,6,"SUM (Z, source stats)",6.25
+B4,A4,6,OPT-W (transferred),6.785714285714284
+B4,A4,6,QAG-W (transferred),5.460526315789474
+A4,B4,7,"SUM (Z, source stats)",1.866666666666672
+A4,B4,7,OPT-W (transferred),2.1333333333333315
+A4,B4,7,QAG-W (transferred),2.577777777777779
+B4,A4,7,"SUM (Z, source stats)",4.642857142857137
+B4,A4,7,OPT-W (transferred),4.8214285714285765
+B4,A4,7,QAG-W (transferred),4.564144736842105
+A4,B4,8,"SUM (Z, source stats)",1.955955955955956
+A4,B4,8,OPT-W (transferred),2.0444444444444487
+A4,B4,8,QAG-W (transferred),2.488888888888885
+B4,A4,8,"SUM (Z, source stats)",6.964285714285712
+B4,A4,8,OPT-W (transferred),7.678571428571423
+B4,A4,8,QAG-W (transferred),6.907894736842106
+A4,B4,9,"SUM (Z, source stats)",2.311111111111108
+A4,B4,9,OPT-W (transferred),2.1333333333333315
+A4,B4,9,QAG-W (transferred),2.933333333333332
+B4,A4,9,"SUM (Z, source stats)",7.321428571428568
+B4,A4,9,OPT-W (transferred),7.672697368421052
+B4,A4,9,QAG-W (transferred),6.785714285714284
+A1,B1,10,"SUM (Z, source stats)",0.037037037037037
+A1,B1,10,OPT-W (transferred),0.003003003003003
+A1,B1,10,QAG-W (transferred),0.0
+B1,A1,10,"SUM (Z, source stats)",0.0
+B1,A1,10,OPT-W (transferred),0.0
+B1,A1,10,QAG-W (transferred),0.0
+A1,B1,11,"SUM (Z, source stats)",0.1361361361361361
+A1,B1,11,OPT-W (transferred),0.0888888888888939
+A1,B1,11,QAG-W (transferred),0.053053053053053
+B1,A1,11,"SUM (Z, source stats)",0.0
+B1,A1,11,OPT-W (transferred),0.0
+B1,A1,11,QAG-W (transferred),0.0
+A1,B1,12,"SUM (Z, source stats)",0.1171171171171171
+A1,B1,12,OPT-W (transferred),0.032032032032032
+A1,B1,12,QAG-W (transferred),0.024024024024024
+B1,A1,12,"SUM (Z, source stats)",0.0
+B1,A1,12,OPT-W (transferred),0.0
+B1,A1,12,QAG-W (transferred),0.0
+A1,B1,13,"SUM (Z, source stats)",0.042042042042042
+A1,B1,13,OPT-W (transferred),0.015015015015015
+A1,B1,13,QAG-W (transferred),0.006006006006006
+B1,A1,13,"SUM (Z, source stats)",0.0
+B1,A1,13,OPT-W (transferred),0.0
+B1,A1,13,QAG-W (transferred),0.0
+A1,B1,14,"SUM (Z, source stats)",0.081081081081081
+A1,B1,14,OPT-W (transferred),0.062062062062062
+A1,B1,14,QAG-W (transferred),0.1777777777777767
+B1,A1,14,"SUM (Z, source stats)",0.0
+B1,A1,14,OPT-W (transferred),0.0
+B1,A1,14,QAG-W (transferred),0.0
+A1,B1,15,"SUM (Z, source stats)",0.031031031031031
+A1,B1,15,OPT-W (transferred),0.001001001001001
+A1,B1,15,QAG-W (transferred),0.0
+B1,A1,15,"SUM (Z, source stats)",0.0
+B1,A1,15,OPT-W (transferred),0.0
+B1,A1,15,QAG-W (transferred),0.0
+A1,B1,16,"SUM (Z, source stats)",0.1331331331331331
+A1,B1,16,OPT-W (transferred),0.022022022022022
+A1,B1,16,QAG-W (transferred),0.0
+B1,A1,16,"SUM (Z, source stats)",0.0
+B1,A1,16,OPT-W (transferred),0.0
+B1,A1,16,QAG-W (transferred),0.0
+A1,B1,17,"SUM (Z, source stats)",0.0888888888888939
+A1,B1,17,OPT-W (transferred),0.0940940940940941
+A1,B1,17,QAG-W (transferred),0.1777777777777767
+B1,A1,17,"SUM (Z, source stats)",0.0
+B1,A1,17,OPT-W (transferred),0.0
+B1,A1,17,QAG-W (transferred),0.0
+A1,B1,18,"SUM (Z, source stats)",0.011011011011011
+A1,B1,18,OPT-W (transferred),0.0
+A1,B1,18,QAG-W (transferred),0.008008008008008
+B1,A1,18,"SUM (Z, source stats)",0.0
+B1,A1,18,OPT-W (transferred),0.0
+B1,A1,18,QAG-W (transferred),0.0
+A1,B1,19,"SUM (Z, source stats)",0.08008008008008
+A1,B1,19,OPT-W (transferred),0.032032032032032
+A1,B1,19,QAG-W (transferred),0.028028028028028
+B1,A1,19,"SUM (Z, source stats)",0.0
+B1,A1,19,OPT-W (transferred),0.0
+B1,A1,19,QAG-W (transferred),0.0
+A2,B2,10,"SUM (Z, source stats)",0.6666666666666667
+A2,B2,10,OPT-W (transferred),1.079079079079079
+A2,B2,10,QAG-W (transferred),1.066666666666671
+B2,A2,10,"SUM (Z, source stats)",2.8125
+B2,A2,10,OPT-W (transferred),2.8453947368421053
+B2,A2,10,QAG-W (transferred),2.857142857142858
+A2,B2,11,"SUM (Z, source stats)",1.066666666666671
+A2,B2,11,OPT-W (transferred),1.155555555555554
+A2,B2,11,QAG-W (transferred),1.5111111111111075
+B2,A2,11,"SUM (Z, source stats)",2.857142857142858
+B2,A2,11,OPT-W (transferred),2.606907894736842
+B2,A2,11,QAG-W (transferred),2.857142857142858
+A2,B2,12,"SUM (Z, source stats)",0.8000000000000007
+A2,B2,12,OPT-W (transferred),0.9777777777777774
+A2,B2,12,QAG-W (transferred),0.9777777777777774
+B2,A2,12,"SUM (Z, source stats)",2.500000000000002
+B2,A2,12,OPT-W (transferred),3.100328947368421
+B2,A2,12,QAG-W (transferred),2.500000000000002
+A2,B2,13,"SUM (Z, source stats)",0.622222222222224
+A2,B2,13,OPT-W (transferred),1.3333333333333308
+A2,B2,13,QAG-W (transferred),0.8888888888888835
+B2,A2,13,"SUM (Z, source stats)",2.857142857142858
+B2,A2,13,OPT-W (transferred),3.338815789473684
+B2,A2,13,QAG-W (transferred),2.857142857142858
+A2,B2,14,"SUM (Z, source stats)",0.7111111111111068
+A2,B2,14,OPT-W (transferred),1.109109109109109
+A2,B2,14,QAG-W (transferred),1.244444444444448
+B2,A2,14,"SUM (Z, source stats)",2.40953947368421
+B2,A2,14,OPT-W (transferred),2.8289473684210527
+B2,A2,14,QAG-W (transferred),2.3214285714285743
+A2,B2,15,"SUM (Z, source stats)",0.8888888888888835
+A2,B2,15,OPT-W (transferred),0.8888888888888835
+A2,B2,15,QAG-W (transferred),0.7111111111111068
+B2,A2,15,"SUM (Z, source stats)",2.911184210526316
+B2,A2,15,OPT-W (transferred),2.67857142857143
+B2,A2,15,QAG-W (transferred),2.67857142857143
+A2,B2,16,"SUM (Z, source stats)",0.8000000000000007
+A2,B2,16,OPT-W (transferred),1.1231231231231231
+A2,B2,16,QAG-W (transferred),1.2882882882882882
+B2,A2,16,"SUM (Z, source stats)",3.035714285714286
+B2,A2,16,OPT-W (transferred),2.3214285714285743
+B2,A2,16,QAG-W (transferred),2.401315789473684
+A2,B2,17,"SUM (Z, source stats)",0.7111111111111068
+A2,B2,17,OPT-W (transferred),0.5735735735735736
+A2,B2,17,QAG-W (transferred),0.8000000000000007
+B2,A2,17,"SUM (Z, source stats)",2.500000000000002
+B2,A2,17,OPT-W (transferred),2.40953947368421
+B2,A2,17,QAG-W (transferred),2.598684210526316
+A2,B2,18,"SUM (Z, source stats)",0.3555555555555534
+A2,B2,18,OPT-W (transferred),1.066666666666671
+A2,B2,18,QAG-W (transferred),0.9777777777777774
+B2,A2,18,"SUM (Z, source stats)",1.8009868421052633
+B2,A2,18,OPT-W (transferred),1.7857142857142905
+B2,A2,18,QAG-W (transferred),1.7598684210526314
+A2,B2,19,"SUM (Z, source stats)",0.4714714714714714
+A2,B2,19,OPT-W (transferred),1.6000000000000014
+A2,B2,19,QAG-W (transferred),0.8528528528528528
+B2,A2,19,"SUM (Z, source stats)",3.214285714285714
+B2,A2,19,OPT-W (transferred),2.8865131578947367
+B2,A2,19,QAG-W (transferred),2.500000000000002
+A3,B3,10,"SUM (Z, source stats)",0.1091091091091091
+A3,B3,10,OPT-W (transferred),0.015015015015015
+A3,B3,10,QAG-W (transferred),0.01001001001001
+B3,A3,10,"SUM (Z, source stats)",0.0164473684210526
+B3,A3,10,OPT-W (transferred),0.0
+B3,A3,10,QAG-W (transferred),0.0
+A3,B3,11,"SUM (Z, source stats)",0.1777777777777767
+A3,B3,11,OPT-W (transferred),0.04004004004004
+A3,B3,11,QAG-W (transferred),0.068068068068068
+B3,A3,11,"SUM (Z, source stats)",0.0
+B3,A3,11,OPT-W (transferred),0.0
+B3,A3,11,QAG-W (transferred),0.0
+A3,B3,12,"SUM (Z, source stats)",0.2602602602602603
+A3,B3,12,OPT-W (transferred),0.0888888888888939
+A3,B3,12,QAG-W (transferred),0.0888888888888939
+B3,A3,12,"SUM (Z, source stats)",0.0164473684210526
+B3,A3,12,OPT-W (transferred),0.0
+B3,A3,12,QAG-W (transferred),0.0
+A3,B3,13,"SUM (Z, source stats)",0.1101101101101101
+A3,B3,13,OPT-W (transferred),0.04004004004004
+A3,B3,13,QAG-W (transferred),0.071071071071071
+B3,A3,13,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,13,OPT-W (transferred),0.0
+B3,A3,13,QAG-W (transferred),0.0
+A3,B3,14,"SUM (Z, source stats)",0.4984984984984985
+A3,B3,14,OPT-W (transferred),0.2666666666666706
+A3,B3,14,QAG-W (transferred),0.1777777777777767
+B3,A3,14,"SUM (Z, source stats)",0.0411184210526315
+B3,A3,14,OPT-W (transferred),0.0
+B3,A3,14,QAG-W (transferred),0.0
+A3,B3,15,"SUM (Z, source stats)",0.1777777777777767
+A3,B3,15,OPT-W (transferred),0.001001001001001
+A3,B3,15,QAG-W (transferred),0.1001001001001
+B3,A3,15,"SUM (Z, source stats)",0.0164473684210526
+B3,A3,15,OPT-W (transferred),0.0
+B3,A3,15,QAG-W (transferred),0.0
+A3,B3,16,"SUM (Z, source stats)",0.1771771771771771
+A3,B3,16,OPT-W (transferred),0.02002002002002
+A3,B3,16,QAG-W (transferred),0.0888888888888938
+B3,A3,16,"SUM (Z, source stats)",0.0
+B3,A3,16,OPT-W (transferred),0.0
+B3,A3,16,QAG-W (transferred),0.0
+A3,B3,17,"SUM (Z, source stats)",0.3555555555555534
+A3,B3,17,OPT-W (transferred),0.1261261261261261
+A3,B3,17,QAG-W (transferred),0.1777777777777767
+B3,A3,17,"SUM (Z, source stats)",0.0246710526315789
+B3,A3,17,OPT-W (transferred),0.0
+B3,A3,17,QAG-W (transferred),0.0
+A3,B3,18,"SUM (Z, source stats)",0.046046046046046
+A3,B3,18,OPT-W (transferred),0.0
+A3,B3,18,QAG-W (transferred),0.1777777777777767
+B3,A3,18,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,18,OPT-W (transferred),0.0
+B3,A3,18,QAG-W (transferred),0.0
+A3,B3,19,"SUM (Z, source stats)",0.1777777777777767
+A3,B3,19,OPT-W (transferred),0.004004004004004
+A3,B3,19,QAG-W (transferred),0.0888888888888939
+B3,A3,19,"SUM (Z, source stats)",0.0493421052631578
+B3,A3,19,OPT-W (transferred),0.0
+B3,A3,19,QAG-W (transferred),0.0
+A4,B4,10,"SUM (Z, source stats)",1.854854854854855
+A4,B4,10,OPT-W (transferred),1.854854854854855
+A4,B4,10,QAG-W (transferred),2.3843843843843846
+B4,A4,10,"SUM (Z, source stats)",4.621710526315789
+B4,A4,10,OPT-W (transferred),4.457236842105263
+B4,A4,10,QAG-W (transferred),4.259868421052632
+A4,B4,11,"SUM (Z, source stats)",1.9555555555555548
+A4,B4,11,OPT-W (transferred),1.9555555555555548
+A4,B4,11,QAG-W (transferred),2.7137137137137137
+B4,A4,11,"SUM (Z, source stats)",5.723684210526316
+B4,A4,11,OPT-W (transferred),5.879934210526316
+B4,A4,11,QAG-W (transferred),5.328947368421052
+A4,B4,12,"SUM (Z, source stats)",1.777777777777778
+A4,B4,12,OPT-W (transferred),1.8068068068068068
+A4,B4,12,QAG-W (transferred),2.844444444444449
+B4,A4,12,"SUM (Z, source stats)",5.178571428571432
+B4,A4,12,OPT-W (transferred),5.748355263157895
+B4,A4,12,QAG-W (transferred),5.178571428571432
+A4,B4,13,"SUM (Z, source stats)",1.6066066066066067
+A4,B4,13,OPT-W (transferred),1.5745745745745745
+A4,B4,13,QAG-W (transferred),2.488888888888885
+B4,A4,13,"SUM (Z, source stats)",6.077302631578947
+B4,A4,13,OPT-W (transferred),6.348684210526316
+B4,A4,13,QAG-W (transferred),5.714285714285716
+A4,B4,14,"SUM (Z, source stats)",1.9555555555555548
+A4,B4,14,OPT-W (transferred),2.1333333333333315
+A4,B4,14,QAG-W (transferred),2.844444444444449
+B4,A4,14,"SUM (Z, source stats)",5.0
+B4,A4,14,OPT-W (transferred),4.642857142857137
+B4,A4,14,QAG-W (transferred),4.703947368421053
+A4,B4,15,"SUM (Z, source stats)",1.6000000000000014
+A4,B4,15,OPT-W (transferred),1.7517517517517518
+A4,B4,15,QAG-W (transferred),2.2582582582582584
+B4,A4,15,"SUM (Z, source stats)",7.0805921052631575
+B4,A4,15,OPT-W (transferred),6.964285714285712
+B4,A4,15,QAG-W (transferred),6.428571428571428
+A4,B4,16,"SUM (Z, source stats)",1.9555555555555548
+A4,B4,16,OPT-W (transferred),3.555555555555556
+A4,B4,16,QAG-W (transferred),3.182182182182182
+B4,A4,16,"SUM (Z, source stats)",5.592105263157895
+B4,A4,16,OPT-W (transferred),6.071428571428572
+B4,A4,16,QAG-W (transferred),5.411184210526316
+A4,B4,17,"SUM (Z, source stats)",1.4222222222222247
+A4,B4,17,OPT-W (transferred),2.4514514514514514
+A4,B4,17,QAG-W (transferred),2.1333333333333315
+B4,A4,17,"SUM (Z, source stats)",5.535714285714288
+B4,A4,17,OPT-W (transferred),5.535714285714288
+B4,A4,17,QAG-W (transferred),5.320723684210527
+A4,B4,18,"SUM (Z, source stats)",1.3333333333333308
+A4,B4,18,OPT-W (transferred),1.066666666666671
+A4,B4,18,QAG-W (transferred),2.14014014014014
+B4,A4,18,"SUM (Z, source stats)",4.107142857142854
+B4,A4,18,OPT-W (transferred),4.317434210526316
+B4,A4,18,QAG-W (transferred),4.21875
+A4,B4,19,"SUM (Z, source stats)",1.6888888888888842
+A4,B4,19,OPT-W (transferred),1.5111111111111075
+A4,B4,19,QAG-W (transferred),2.488888888888885
+B4,A4,19,"SUM (Z, source stats)",5.892857142857144
+B4,A4,19,OPT-W (transferred),5.921052631578947
+B4,A4,19,QAG-W (transferred),5.419407894736842
+A1,B1,20,"SUM (Z, source stats)",0.1511511511511511
+A1,B1,20,OPT-W (transferred),0.041041041041041
+A1,B1,20,QAG-W (transferred),0.037037037037037
+B1,A1,20,"SUM (Z, source stats)",0.0
+B1,A1,20,OPT-W (transferred),0.0
+B1,A1,20,QAG-W (transferred),0.0
+A1,B1,21,"SUM (Z, source stats)",0.093093093093093
+A1,B1,21,OPT-W (transferred),0.047047047047047
+A1,B1,21,QAG-W (transferred),0.0
+B1,A1,21,"SUM (Z, source stats)",0.0
+B1,A1,21,OPT-W (transferred),0.0
+B1,A1,21,QAG-W (transferred),0.0
+A1,B1,22,"SUM (Z, source stats)",0.04004004004004
+A1,B1,22,OPT-W (transferred),0.0
+A1,B1,22,QAG-W (transferred),0.0
+B1,A1,22,"SUM (Z, source stats)",0.0082236842105263
+B1,A1,22,OPT-W (transferred),0.0
+B1,A1,22,QAG-W (transferred),0.0
+A1,B1,23,"SUM (Z, source stats)",0.047047047047047
+A1,B1,23,OPT-W (transferred),0.025025025025025
+A1,B1,23,QAG-W (transferred),0.011011011011011
+B1,A1,23,"SUM (Z, source stats)",0.0
+B1,A1,23,OPT-W (transferred),0.0
+B1,A1,23,QAG-W (transferred),0.0
+A1,B1,24,"SUM (Z, source stats)",0.0888888888888939
+A1,B1,24,OPT-W (transferred),0.021021021021021
+A1,B1,24,QAG-W (transferred),0.1777777777777767
+B1,A1,24,"SUM (Z, source stats)",0.0
+B1,A1,24,OPT-W (transferred),0.0
+B1,A1,24,QAG-W (transferred),0.0
+A1,B1,25,"SUM (Z, source stats)",0.072072072072072
+A1,B1,25,OPT-W (transferred),0.02002002002002
+A1,B1,25,QAG-W (transferred),0.058058058058058
+B1,A1,25,"SUM (Z, source stats)",0.0
+B1,A1,25,OPT-W (transferred),0.0
+B1,A1,25,QAG-W (transferred),0.0
+A1,B1,26,"SUM (Z, source stats)",0.0980980980980981
+A1,B1,26,OPT-W (transferred),0.022022022022022
+A1,B1,26,QAG-W (transferred),0.055055055055055
+B1,A1,26,"SUM (Z, source stats)",0.0
+B1,A1,26,OPT-W (transferred),0.0
+B1,A1,26,QAG-W (transferred),0.0
+A1,B1,27,"SUM (Z, source stats)",0.027027027027027
+A1,B1,27,OPT-W (transferred),0.003003003003003
+A1,B1,27,QAG-W (transferred),0.1261261261261261
+B1,A1,27,"SUM (Z, source stats)",0.0
+B1,A1,27,OPT-W (transferred),0.0
+B1,A1,27,QAG-W (transferred),0.0
+A1,B1,28,"SUM (Z, source stats)",0.1461461461461461
+A1,B1,28,OPT-W (transferred),0.0888888888888939
+A1,B1,28,QAG-W (transferred),0.069069069069069
+B1,A1,28,"SUM (Z, source stats)",0.0
+B1,A1,28,OPT-W (transferred),0.0
+B1,A1,28,QAG-W (transferred),0.0
+A1,B1,29,"SUM (Z, source stats)",0.039039039039039
+A1,B1,29,OPT-W (transferred),0.012012012012012
+A1,B1,29,QAG-W (transferred),0.035035035035035
+B1,A1,29,"SUM (Z, source stats)",0.0
+B1,A1,29,OPT-W (transferred),0.0
+B1,A1,29,QAG-W (transferred),0.0
+A2,B2,20,"SUM (Z, source stats)",1.244444444444448
+A2,B2,20,OPT-W (transferred),1.4222222222222247
+A2,B2,20,QAG-W (transferred),1.3333333333333308
+B2,A2,20,"SUM (Z, source stats)",3.214285714285714
+B2,A2,20,OPT-W (transferred),3.50328947368421
+B2,A2,20,QAG-W (transferred),3.214285714285714
+A2,B2,21,"SUM (Z, source stats)",0.3555555555555534
+A2,B2,21,OPT-W (transferred),0.622222222222224
+A2,B2,21,QAG-W (transferred),0.622222222222224
+B2,A2,21,"SUM (Z, source stats)",2.5904605263157894
+B2,A2,21,OPT-W (transferred),2.2532894736842106
+B2,A2,21,QAG-W (transferred),2.34375
+A2,B2,22,"SUM (Z, source stats)",0.3273273273273273
+A2,B2,22,OPT-W (transferred),0.4064064064064064
+A2,B2,22,QAG-W (transferred),0.9777777777777774
+B2,A2,22,"SUM (Z, source stats)",1.6071428571428623
+B2,A2,22,OPT-W (transferred),1.5789473684210529
+B2,A2,22,QAG-W (transferred),1.4144736842105263
+A2,B2,23,"SUM (Z, source stats)",0.7111111111111068
+A2,B2,23,OPT-W (transferred),0.8028028028028027
+A2,B2,23,QAG-W (transferred),0.8888888888888835
+B2,A2,23,"SUM (Z, source stats)",3.214285714285714
+B2,A2,23,OPT-W (transferred),3.585526315789474
+B2,A2,23,QAG-W (transferred),2.976973684210526
+A2,B2,24,"SUM (Z, source stats)",0.2832832832832833
+A2,B2,24,OPT-W (transferred),0.8898898898898898
+A2,B2,24,QAG-W (transferred),1.028028028028028
+B2,A2,24,"SUM (Z, source stats)",3.05921052631579
+B2,A2,24,OPT-W (transferred),3.692434210526316
+B2,A2,24,QAG-W (transferred),3.223684210526316
+A2,B2,25,"SUM (Z, source stats)",0.6276276276276276
+A2,B2,25,OPT-W (transferred),0.9777777777777774
+A2,B2,25,QAG-W (transferred),1.155555555555554
+B2,A2,25,"SUM (Z, source stats)",3.749999999999998
+B2,A2,25,OPT-W (transferred),3.392857142857142
+B2,A2,25,QAG-W (transferred),3.256578947368421
+A2,B2,26,"SUM (Z, source stats)",0.7111111111111068
+A2,B2,26,OPT-W (transferred),1.066666666666671
+A2,B2,26,QAG-W (transferred),0.9777777777777774
+B2,A2,26,"SUM (Z, source stats)",2.67857142857143
+B2,A2,26,OPT-W (transferred),3.511513157894737
+B2,A2,26,QAG-W (transferred),2.648026315789473
+A2,B2,27,"SUM (Z, source stats)",0.5925925925925926
+A2,B2,27,OPT-W (transferred),0.9777777777777774
+A2,B2,27,QAG-W (transferred),0.9777777777777774
+B2,A2,27,"SUM (Z, source stats)",2.857142857142858
+B2,A2,27,OPT-W (transferred),2.500000000000002
+B2,A2,27,QAG-W (transferred),3.749999999999998
+A2,B2,28,"SUM (Z, source stats)",0.7111111111111068
+A2,B2,28,OPT-W (transferred),0.997997997997998
+A2,B2,28,QAG-W (transferred),1.119119119119119
+B2,A2,28,"SUM (Z, source stats)",2.500000000000002
+B2,A2,28,OPT-W (transferred),2.500000000000002
+B2,A2,28,QAG-W (transferred),2.664473684210526
+A2,B2,29,"SUM (Z, source stats)",0.5145145145145146
+A2,B2,29,OPT-W (transferred),0.5865865865865866
+A2,B2,29,QAG-W (transferred),0.622222222222224
+B2,A2,29,"SUM (Z, source stats)",2.857142857142858
+B2,A2,29,OPT-W (transferred),2.857142857142858
+B2,A2,29,QAG-W (transferred),2.5904605263157894
+A3,B3,20,"SUM (Z, source stats)",0.2666666666666706
+A3,B3,20,OPT-W (transferred),0.016016016016016
+A3,B3,20,QAG-W (transferred),0.002002002002002
+B3,A3,20,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,20,OPT-W (transferred),0.0
+B3,A3,20,QAG-W (transferred),0.0
+A3,B3,21,"SUM (Z, source stats)",0.1451451451451451
+A3,B3,21,OPT-W (transferred),0.025025025025025
+A3,B3,21,QAG-W (transferred),0.02002002002002
+B3,A3,21,"SUM (Z, source stats)",0.0
+B3,A3,21,OPT-W (transferred),0.0
+B3,A3,21,QAG-W (transferred),0.0
+A3,B3,22,"SUM (Z, source stats)",0.2092092092092092
+A3,B3,22,OPT-W (transferred),0.0
+A3,B3,22,QAG-W (transferred),0.0
+B3,A3,22,"SUM (Z, source stats)",0.0
+B3,A3,22,OPT-W (transferred),0.0
+B3,A3,22,QAG-W (transferred),0.0
+A3,B3,23,"SUM (Z, source stats)",0.2666666666666706
+A3,B3,23,OPT-W (transferred),0.049049049049049
+A3,B3,23,QAG-W (transferred),0.052052052052052
+B3,A3,23,"SUM (Z, source stats)",0.0
+B3,A3,23,OPT-W (transferred),0.0
+B3,A3,23,QAG-W (transferred),0.0
+A3,B3,24,"SUM (Z, source stats)",0.2666666666666706
+A3,B3,24,OPT-W (transferred),0.1461461461461461
+A3,B3,24,QAG-W (transferred),0.1777777777777767
+B3,A3,24,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,24,OPT-W (transferred),0.0
+B3,A3,24,QAG-W (transferred),0.0
+A3,B3,25,"SUM (Z, source stats)",0.1161161161161161
+A3,B3,25,OPT-W (transferred),0.017017017017017
+A3,B3,25,QAG-W (transferred),0.1777777777777767
+B3,A3,25,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,25,OPT-W (transferred),0.0
+B3,A3,25,QAG-W (transferred),0.0
+A3,B3,26,"SUM (Z, source stats)",0.2666666666666706
+A3,B3,26,OPT-W (transferred),0.048048048048048
+A3,B3,26,QAG-W (transferred),0.1777777777777767
+B3,A3,26,"SUM (Z, source stats)",0.0
+B3,A3,26,OPT-W (transferred),0.0
+B3,A3,26,QAG-W (transferred),0.0
+A3,B3,27,"SUM (Z, source stats)",0.1777777777777767
+A3,B3,27,OPT-W (transferred),0.0
+A3,B3,27,QAG-W (transferred),0.1777777777777767
+B3,A3,27,"SUM (Z, source stats)",0.0
+B3,A3,27,OPT-W (transferred),0.0
+B3,A3,27,QAG-W (transferred),0.0
+A3,B3,28,"SUM (Z, source stats)",0.1777777777777767
+A3,B3,28,OPT-W (transferred),0.061061061061061
+A3,B3,28,QAG-W (transferred),0.075075075075075
+B3,A3,28,"SUM (Z, source stats)",0.0
+B3,A3,28,OPT-W (transferred),0.0
+B3,A3,28,QAG-W (transferred),0.0
+A3,B3,29,"SUM (Z, source stats)",0.1311311311311311
+A3,B3,29,OPT-W (transferred),0.0888888888888939
+A3,B3,29,QAG-W (transferred),0.2542542542542542
+B3,A3,29,"SUM (Z, source stats)",0.0082236842105263
+B3,A3,29,OPT-W (transferred),0.0
+B3,A3,29,QAG-W (transferred),0.0
+A4,B4,20,"SUM (Z, source stats)",1.866666666666672
+A4,B4,20,OPT-W (transferred),2.0444444444444487
+A4,B4,20,QAG-W (transferred),2.867867867867868
+B4,A4,20,"SUM (Z, source stats)",6.071428571428572
+B4,A4,20,OPT-W (transferred),5.657894736842105
+B4,A4,20,QAG-W (transferred),5.714285714285716
+A4,B4,21,"SUM (Z, source stats)",1.4924924924924925
+A4,B4,21,OPT-W (transferred),1.5215215215215214
+A4,B4,21,QAG-W (transferred),2.311111111111108
+B4,A4,21,"SUM (Z, source stats)",6.071428571428572
+B4,A4,21,OPT-W (transferred),7.14285714285714
+B4,A4,21,QAG-W (transferred),6.25
+A4,B4,22,"SUM (Z, source stats)",1.4914914914914914
+A4,B4,22,OPT-W (transferred),1.5111111111111075
+A4,B4,22,QAG-W (transferred),2.222222222222225
+B4,A4,22,"SUM (Z, source stats)",5.714285714285716
+B4,A4,22,OPT-W (transferred),5.855263157894737
+B4,A4,22,QAG-W (transferred),5.682565789473684
+A4,B4,23,"SUM (Z, source stats)",2.013013013013013
+A4,B4,23,OPT-W (transferred),1.7987987987987988
+A4,B4,23,QAG-W (transferred),2.1333333333333315
+B4,A4,23,"SUM (Z, source stats)",6.607142857142856
+B4,A4,23,OPT-W (transferred),6.607142857142856
+B4,A4,23,QAG-W (transferred),6.110197368421052
+A4,B4,24,"SUM (Z, source stats)",1.866666666666672
+A4,B4,24,OPT-W (transferred),1.8688688688688688
+A4,B4,24,QAG-W (transferred),2.6666666666666616
+B4,A4,24,"SUM (Z, source stats)",5.723684210526316
+B4,A4,24,OPT-W (transferred),6.11842105263158
+B4,A4,24,QAG-W (transferred),5.008223684210527
+A4,B4,25,"SUM (Z, source stats)",1.8588588588588588
+A4,B4,25,OPT-W (transferred),1.6888888888888842
+A4,B4,25,QAG-W (transferred),2.577777777777779
+B4,A4,25,"SUM (Z, source stats)",6.785714285714284
+B4,A4,25,OPT-W (transferred),7.678571428571423
+B4,A4,25,QAG-W (transferred),6.964285714285712
+A4,B4,26,"SUM (Z, source stats)",1.866666666666672
+A4,B4,26,OPT-W (transferred),1.855855855855856
+A4,B4,26,QAG-W (transferred),2.1333333333333315
+B4,A4,26,"SUM (Z, source stats)",6.785714285714284
+B4,A4,26,OPT-W (transferred),7.14285714285714
+B4,A4,26,QAG-W (transferred),6.785714285714284
+A4,B4,27,"SUM (Z, source stats)",1.6888888888888842
+A4,B4,27,OPT-W (transferred),1.5111111111111075
+A4,B4,27,QAG-W (transferred),2.173173173173173
+B4,A4,27,"SUM (Z, source stats)",6.7105263157894735
+B4,A4,27,OPT-W (transferred),7.321428571428568
+B4,A4,27,QAG-W (transferred),6.964285714285712
+A4,B4,28,"SUM (Z, source stats)",1.8538538538538536
+A4,B4,28,OPT-W (transferred),1.8538538538538536
+A4,B4,28,QAG-W (transferred),2.813813813813814
+B4,A4,28,"SUM (Z, source stats)",5.535714285714288
+B4,A4,28,OPT-W (transferred),5.000000000000004
+B4,A4,28,QAG-W (transferred),4.8214285714285765
+A4,B4,29,"SUM (Z, source stats)",1.6000000000000014
+A4,B4,29,OPT-W (transferred),1.91991991991992
+A4,B4,29,QAG-W (transferred),2.311111111111108
+B4,A4,29,"SUM (Z, source stats)",6.192434210526316
+B4,A4,29,OPT-W (transferred),6.842105263157896
+B4,A4,29,QAG-W (transferred),5.535714285714288

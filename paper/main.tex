@@ -29,21 +29,21 @@
 \doi{10.1109/ACCESS.2024.0429000}
 
 \title{Conditions for Effective Quality-Aware Weighting in Score-Level Fusion of Deep Face and Fingerprint Recognizers under Degraded Acquisition}
-\author{\uppercase{Seongsoo Cho}\authorrefmark{1} AND \uppercase{Joonik Kong}\authorrefmark{2}}
+\author{\uppercase{Seongsoo Cho}\authorrefmark{1} AND \uppercase{Joon-Ik Kong}\authorrefmark{2}}
 
 \address[1]{Department of Applied Artificial Intelligence, Hansung University, Seoul 02876, Republic of Korea (e-mail: css3617@hansung.kr)}
 \address[2]{Department of Computer Software, Induk University, Seoul 01878, Republic of Korea}
 
-\tfootnote{[Funding information to be added by the authors.]}
+\tfootnote{This work was supported by the Seoul R\&BD Program (CY260173) funded by the Seoul Metropolitan Government (Seoul Business Agency, SBA).}
 
 \markboth
-{S. Cho and J. Kong: Conditions for Effective Quality-Aware Weighting in Face and Fingerprint Fusion}
-{S. Cho and J. Kong: Conditions for Effective Quality-Aware Weighting in Face and Fingerprint Fusion}
+{S. Cho and J.-I. Kong: Conditions for Effective Quality-Aware Weighting in Face and Fingerprint Fusion}
+{S. Cho and J.-I. Kong: Conditions for Effective Quality-Aware Weighting in Face and Fingerprint Fusion}
 
-\corresp{Corresponding author: Joonik Kong (e-mail: joonik@induk.ac.kr).}
+\corresp{Corresponding author: Joon-Ik Kong (e-mail: joonik@induk.ac.kr).}
 
 \begin{abstract}
-Score-level fusion of face and fingerprint is usually performed with a fixed weight, whereas recent studies propose increasingly elaborate quality-aware schemes, and it is unclear when their added complexity pays off for modern deep recognizers. We report a controlled study in which an ArcFace face recognizer and a FingerNet-based minutiae matcher are fused under clean, degraded-face, partial-fingerprint and doubly degraded acquisition on two chimeric databases: laboratory ORL faces with FVC2002 fingerprints (40 subjects) and in-the-wild LFW faces with fingerprints from eight FVC sensors (150 subjects). Fifteen fusion schemes, including fixed rules, performance-based weights, logistic regression, Gaussian-mixture likelihood-ratio fusion, a quality-aware neural network and a quality-aware gated weighting scheme, are compared over 30 subject-disjoint repetitions with paired significance tests. Three findings emerge. First, an optimized fixed weight only corrects the average reliability imbalance between the matchers. Second, quality adaptation adds a significant gain over the best fixed weight only when a degradation shifts the score distribution of one modality from comparison to comparison: it reduced the equal error rate by 11--13\% for low-resolution and masked laboratory faces and by 3--15\% for partial fingerprints, but was 7\% worse when the face recognizer remained robust on degraded web faces, where the plain sum rule was best. Third, the gated scheme reduced the equal error rate of the sum rule from 2.82\% to 2.05\% and from 1.80\% to 1.53\% in the corresponding scenarios, and it was never significantly worse than logistic regression or likelihood-ratio fusion. Practical guidance for choosing a fusion scheme is derived.
+Score-level fusion of face and fingerprint is usually performed with a fixed weight, while elaborate quality-aware schemes keep being proposed; when their complexity pays off for deep recognizers is unclear. We fuse an ArcFace face recognizer and a FingerNet-based minutiae matcher under clean, degraded-face, partial-fingerprint and doubly degraded acquisition on two chimeric databases: laboratory ORL faces with FVC2002 fingerprints (40 subjects) and in-the-wild LFW faces with fingerprints from eight FVC sensors (150 subjects). Fifteen fusion schemes, from fixed rules to logistic regression, likelihood-ratio fusion and a quality-aware gated weighting scheme, are compared over 30 subject-disjoint repetitions with paired significance tests. An optimized fixed weight only corrects the average reliability imbalance between the matchers. Quality adaptation adds a significant gain only when a degradation shifts one modality's scores from comparison to comparison: it reduced the equal error rate by 11--13\% for low-resolution and masked laboratory faces and by 3--15\% for partial fingerprints, but was 7\% worse when the face recognizer remained robust on degraded web faces. The gated scheme reduced the equal error rate of the sum rule from 2.82\% to 2.05\% and from 1.80\% to 1.53\% and was never significantly worse than logistic regression or likelihood-ratio fusion. Further experiments show that conditioned normalization helps only for bimodal quality, that the adaptive gain needs roughly 100--1,000 genuine development comparisons, that it arises mainly at low false acceptance rates, and that the learned parameters transfer only from a more diverse to a less diverse database. Practical selection guidance is derived.
 \end{abstract}
 
 \begin{keywords}
@@ -55,7 +55,7 @@ Biometrics, deep learning, face recognition, fingerprint recognition, multimodal
 \maketitle
 
 \section{Introduction}\label{sec:1}
-\PARstart{B}{iometric} recognition is now routine in access control, border management and mobile authentication~\cite{jain2004}. Each trait fails in predictable ways. Face recognition degrades with distance, blur and occlusion. Fingerprint recognition degrades with partial contact, skin condition and sensor noise. Multimodal systems combine evidence from several traits, and score-level fusion is the most widely used integration strategy because it needs only the scores that matchers already output~\cite{ross2003,kittler1998}.
+\PARstart{B}{iometric} recognition is now routine in access control, border management and mobile authentication~\cite{jain2004,jain2016}. Each trait fails in predictable ways. Face recognition degrades with distance, blur and occlusion. Fingerprint recognition degrades with partial contact, skin condition and sensor noise. Multimodal systems combine evidence from several traits, and score-level fusion is the most widely used integration strategy because it needs only the scores that matchers already output~\cite{ross2003,kittler1998}. Comprehensive treatments of multibiometric fusion are given in~\cite{ross2006,dinca2017,fierrez2018,singh2019}.
 
 
 The central design choice in score-level fusion is how to weight the modalities. Fixed rules such as the sum rule assume equal reliability. Performance-based weights~\cite{snelick2005}, trained classifiers and likelihood-ratio fusion~\cite{nandakumar2008} learn a mapping from development data, but apply the same mapping to every comparison. Quality-dependent fusion goes one step further and lets measures of sample quality modulate the fusion~\cite{fierrez2005,kittler2007,poh2009,poh2010,poh2012}. Most of this literature predates deep recognizers. Deep matchers are very accurate in nominal conditions, but their scores shift in characteristic ways under low resolution, occlusion or partial capture~\cite{wang2021,damer2020}. Recent deep multimodal systems typically use fixed rules or feature-level networks~\cite{soleymani2018,shinde2023}. As a result, there is little evidence on \emph{the conditions under which a quality-aware weighting scheme justifies its complexity over a fixed weight or a standard trained fusion for current deep face and fingerprint recognizers}.
@@ -67,10 +67,11 @@ This paper identifies these conditions empirically rather than proposing yet ano
 \item A controlled two-dataset study of score-level fusion for deep face and fingerprint recognizers: 40 and 150 chimeric subjects, laboratory and in-the-wild faces, one and eight fingerprint sensors, four acquisition scenarios each, 30 repetitions.
 \item A decomposition of fusion gains into two parts: a \emph{static} part (the best fixed weight versus the sum rule), explained by the average reliability imbalance between the matchers, and an \emph{adaptive} part (quality-aware versus the best fixed weight), which appears only when a degradation shifts one modality's score distribution between comparisons.
 \item QAG-W, a lightweight and interpretable reference scheme that combines quality-conditioned Z-normalization with a four-parameter logistic quality gate. We report where it helps, where it does not, and how it compares with logistic regression and likelihood-ratio fusion.
+\item Further experiments that show which component carries the gain in each setting, how much development data the adaptive gain requires, which comparisons benefit, and how far the learned fusion parameters transfer between databases.
 \item Practical guidance for choosing a fusion scheme from properties measurable on development data, together with released code, score matrices and per-repetition results.
 \end{enumerate}
 
-Section~\ref{sec:2} reviews related work, Section~\ref{sec:3} describes the recognizers and fusion schemes, Section~\ref{sec:4} the databases and protocol, and Section~\ref{sec:5} the results. Section~\ref{sec:6} discusses implications and limitations, and Section~\ref{sec:7} concludes.
+Section~\ref{sec:2} reviews related work, Section~\ref{sec:3} describes the recognizers and fusion schemes, Section~\ref{sec:4} the databases and protocol, and Section~\ref{sec:5} the main results. Section~\ref{sec:6} reports further experiments: an ablation of the fusion components, sensitivity to regularization and to the amount of development data, quality-stratified errors, cross-database transfer, error trade-off curves, computational cost, score normalization, identification, the learned gate coefficients and the consistency of the results across repetitions. Section~\ref{sec:7} discusses implications and limitations, and Section~\ref{sec:8} concludes.
 
 
 \section{Related Work}\label{sec:2}
@@ -88,10 +89,19 @@ Scores from different matchers must be normalized before combination. Jain et al
 Sample quality predicts matcher performance~\cite{grother2007}. Fierrez-Aguilar et al.~\cite{fierrez2005} adapted a discriminative fusion classifier with quality measures, and Kittler et al.~\cite{kittler2007} used quality to control expert influence. The BioSecure benchmark~\cite{poh2009} compared 22 quality-dependent and cost-sensitive algorithms. Poh et al.~\cite{poh2010} normalized each device's scores conditionally on quality-derived clusters, and Poh and Kittler~\cite{poh2012} unified these ideas in a Bayesian framework. The quality-conditioned normalization used here follows~\cite{poh2010}. Our focus is not a new normalization. It is the question of when such adaptation helps once deep recognizers are used.
 
 
+Quality estimation itself is an active topic. Alonso-Fernandez et al.~\cite{alonso2007} compared fingerprint quality measures and showed that rejecting low-quality impressions improves minutiae matching. For faces, Schlett et al.~\cite{schlett2022} surveyed quality assessment and noted a trend towards measures that predict the utility of an image for a specific recognizer, such as SER-FIQ~\cite{terhorst2020} and CR-FIQA~\cite{boutros2023}. These estimators could replace the hand-designed cues used here. The fusion scheme only needs a pair-level quality vector, so it is agnostic to how quality is measured.
+
+
 \subsection{Deep Face and Fingerprint Recognition}\label{sec:2.3}
 
 
 Deep face recognition is dominated by margin-based losses such as ArcFace~\cite{deng2019}, trained on large datasets such as WebFace260M~\cite{zhu2021}, with alignment from five-point detectors such as SCRFD~\cite{guo2022}. The norm of a deep face embedding correlates with image quality~\cite{meng2021,kim2022}, and masks and low resolution remain important failure modes~\cite{damer2020,wang2021}. In fingerprint recognition, FingerNet~\cite{tang2017} extracts orientation, segmentation, enhancement and minutiae with one network. Fixed-length deep representations have also been proposed~\cite{engelsma2021}. Minutiae are still compared with alignment-based or local-structure matchers~\cite{jiang2000,cappelli2010}. Generic learned local features such as SuperPoint and LightGlue~\cite{detone2018,lindenberger2023} are designed for natural images.
+
+
+\subsection{Evaluating Fusion Schemes}\label{sec:2.4}
+
+
+Comparisons of fusion schemes are sensitive to the evaluation protocol. ISO/IEC 19795-1~\cite{iso19795} requires that development and test data be separated and that error rates be reported at several operating points; DET curves~\cite{martin1997} display the whole trade-off between false acceptance and false rejection. Many fusion studies report a single split and a single operating point, although differences between fusion rules are often of the same size as the variation between data splits. The BioSecure evaluation~\cite{poh2009} and the large-scale study of Snelick et al.~\cite{snelick2005} therefore used fixed protocols with separate development and evaluation sets. We follow this practice with 30 subject-disjoint repetitions, report EER, GAR at two FAR levels, DET curves and rank-1 rates, and compare schemes with paired non-parametric tests~\cite{wilcoxon1945} with multiplicity correction~\cite{holm1979}. Because no public database offers both traits of the same people under controlled degradations, chimeric databases are the standard compromise~\cite{ross2006,snelick2005}; their limitations are discussed in Section~\ref{sec:7.3}.
 
 
 \section{Recognizers and Fusion Schemes}\label{sec:3}
@@ -187,13 +197,13 @@ QAG-W replaces the fixed weight of QCN-W by a logistic function of the pair qual
 w_{p}(\mathbf{q}) = \sigma\bigl(\theta_{0}+\boldsymbol{\theta}^{\top}\mathbf{q}\bigr),\qquad S=(1-w_{p})\,z_{f}+w_{p}\,z_{p}\label{eq:gate}
 \end{equation}
 
-so the fused score remains a convex combination whose weight can be inspected for each comparison. The gate parameters are learned with a scale \emph{a} and offset \emph{b} by minimizing a class-balanced logistic loss on DEV:
+so the fused score remains a convex combination whose weight can be inspected for each comparison. The gate can be read as a two-expert mixture of experts~\cite{jacobs1991} in which the experts (the two normalized matchers) are fixed and only the gating function is learned. The gate parameters are learned with a scale \emph{a} and offset \emph{b} by minimizing a class-balanced logistic loss on DEV:
 
 \begin{equation}
 \mathcal{L} = \frac{1}{n}\sum_{k}\omega_{y_{k}}\,\ell\bigl(y_{k},\,aS_{k}+b\bigr)+\lambda\lVert\boldsymbol{\theta}\rVert^{2}\label{eq:loss}
 \end{equation}
 
-Here $\ell$ is the binary cross-entropy, $\omega$ compensates for the genuine/impostor imbalance, and $\lambda$ = 0.01. Optimization uses L-BFGS-B, initialized at the QCN-W weight. Training takes well under a second, and inference costs a few operations per comparison. Moving from OPT-W to QCN-W and then to QAG-W isolates the effect of conditioned normalization and of comparison-specific weighting, respectively.
+Here $\ell$ is the binary cross-entropy, $\omega$ compensates for the genuine/impostor imbalance, and $\lambda$ = 0.01. Optimization uses L-BFGS-B~\cite{byrd1995}, initialized at the QCN-W weight. Training takes well under a second, and inference costs a few operations per comparison. Moving from OPT-W to QCN-W and then to QAG-W isolates the effect of conditioned normalization and of comparison-specific weighting, respectively.
 
 
 \section{Databases and Protocol}\label{sec:4}
@@ -257,14 +267,14 @@ Synthetic degradations are applied independently to each capture with fixed seed
 \subsection{Protocol and Metrics}\label{sec:4.3}
 
 
-In every repetition, subjects are split into subject-disjoint DEV and TEST halves. All normalization statistics, quality thresholds, weights and classifiers are estimated on DEV only.
+The evaluation follows the principles of ISO/IEC 19795-1~\cite{iso19795} for technology evaluations: fixed test data, error rates reported at several operating points, and development and test data drawn from disjoint subjects. In every repetition, subjects are split into subject-disjoint DEV and TEST halves. All normalization statistics, quality thresholds, weights and classifiers are estimated on DEV only.
 
 \begin{itemize}
 \item \textbf{Verification:} all TEST pairs, reported as equal error rate (EER), genuine acceptance rate (GAR) at false acceptance rates (FAR) of 1\% and 0.1\%, and AUC.
 \item \textbf{Identification:} closed set, with the first sample of each TEST subject as gallery, reported as the rank-1 rate.
 \end{itemize}
 
-Results are means $\pm$ standard deviations over 30 repetitions. Methods are compared with the two-sided Wilcoxon signed-rank test on paired per-repetition EERs, with Holm correction~\cite{holm1979} across the baselines of each scenario. Heavy stages (face embedding, FingerNet, minutiae matching) ran on a two-core CPU without a GPU, and Table~\ref{tab:cost} lists the costs.
+Results are means $\pm$ standard deviations over 30 repetitions. Methods are compared with the two-sided Wilcoxon signed-rank test~\cite{wilcoxon1945} on paired per-repetition EERs, with Holm correction~\cite{holm1979} across the baselines of each scenario. Heavy stages (face embedding, FingerNet, minutiae matching) ran on a two-core CPU without a GPU, and Table~\ref{tab:cost} lists the costs.
 
 
 \begin{table}[!t]
@@ -435,13 +445,289 @@ The \emph{adaptive} part (QCN-W or QAG-W vs. OPT-W, Fig.~\ref{fig:gain}b) behave
 Normalization matters as well. With min--max, Z-score and tanh normalization, the sum rule gave B4 EERs of 1.65, 1.80 and 1.56\%. QAG-W, which brings its own normalization, gave 1.53\% regardless.
 
 
-\section{Discussion}\label{sec:6}
+\section{Further Experiments}\label{sec:6}
 
 
-\subsection{Practical Guidance}\label{sec:6.1}
+This section examines why and when the gains of Section~\ref{sec:5} occur. All experiments reuse the score matrices, the DEV/TEST splits and the 30 repetitions of Section~\ref{sec:5}, so their numbers can be compared directly with Tables 4--6. Unless stated otherwise, p-values come from two-sided Wilcoxon signed-rank tests over the 30 paired repetitions, without multiple-comparison correction, and are reported to show the strength of individual effects. The code of all experiments is part of the released repository.
 
 
-The results suggest the decision procedure in Table~\ref{tab:guide}, which uses quantities measurable on development data.
+\subsection{Ablation of the QAG-W Components}\label{sec:6.1}
+
+
+QAG-W combines two ingredients, quality-conditioned normalization (QCN) and a quality gate, and the gate uses three quality components. Table~\ref{tab:ablation} removes them one at a time. The variants are the sum rule and the best fixed weight on globally Z-normalized scores, QCN with a fixed weight (QCN-W), the gate applied to globally Z-normalized scores, QAG-W with a gate on the face-quality components only or on the minutia count only, and the full QAG-W. A1 and A3 are omitted because every learned variant reaches 0\% EER there.
+
+
+\begin{table*}[!t]
+\caption{Ablation of QAG-W: TEST EER (\%), 30 repetitions, means. * differs from the full QAG-W (last row) at p < 0.05 (two-sided Wilcoxon, uncorrected). Lowest value per column in bold.}\label{tab:ablation}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.402\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}}
+\hline
+Variant & A2 & A4 & B1 & B2 & B3 & B4 \\
+\hline
+Sum rule (global Z) & 2.82* & 5.81* & 0.060* & \textbf{0.619}* & 0.133* & 1.804* \\
+Fixed weight, global Z (OPT-W) & 2.36* & 5.91* & 0.032 & 0.630* & 0.060* & 1.582* \\
+Fixed weight, conditioned Z (QCN-W) & 2.07 & 5.35 & 0.032 & 0.674 & 0.062* & 1.600* \\
+\hline
+Gate, global Z & 2.18* & 5.28 & 0.030 & 0.622* & 0.053 & \textbf{1.471}* \\
+Gate on face quality only, conditioned Z & 2.06 & 5.36* & 0.027 & 0.660 & 0.052 & 1.586* \\
+Gate on minutia count only, conditioned Z & 2.07 & \textbf{5.25} & \textbf{0.023} & 0.665 & \textbf{0.051} & 1.533 \\
+\textbf{Gate, conditioned Z (QAG-W)} & \textbf{2.05} & 5.26 & 0.032 & 0.673 & \textbf{0.051} & 1.528 \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+The two datasets behave differently. In Dataset A, conditioned normalization carries most of the gain. In A2 it lowers the EER of the fixed weight from 2.36\% to 2.07\% (p < 0.001), and the gate adds little on top (2.05\%). The gate alone on globally normalized scores recovers only part of this gain (2.18\%, p = 0.021 against QAG-W). In A4, the informative quality component is the minutia count: the fingerprint-only gate reaches 5.25\%, whereas the face-only gate (5.36\%) is significantly worse than the full gate (p = 0.033).
+
+
+In Dataset B, conditioned normalization does not help. In B4, QCN-W (1.600\%) is no better than the fixed weight on global Z-scores (1.582\%, p = 0.349), whereas the gate on global Z-scores gives the lowest EER of all variants (1.471\%), significantly lower than both OPT-W (p < 0.001) and the full QAG-W (p = 0.009). In B2, the same variant (0.622\%) matches the sum rule (0.619\%), whereas QAG-W loses (0.673\%, p < 0.001). In B3 all gated variants lie between 0.051\% and 0.053\%.
+
+
+The explanation is how far a quality condition moves the impostor distribution. Face quality is bimodal on DEV in both datasets (Ashman's D > 2 in every repetition), so the face condition is always active. On ORL, however, the mean face impostor score of pairs with two low-quality images lies 1.07 impostor standard deviations away from that of clean pairs, whereas on LFW the distance is only 0.22, because ArcFace remains comparatively robust there (Section~\ref{sec:5.4}). The minutia-count tertiles move the fingerprint impostor mean by only 0.12--0.19 standard deviations in either dataset; for this continuous quality, conditioning duplicates the work of the fingerprint gate and costs six additional statistics estimated from smaller impostor subsets. This refines the guidance of Section~\ref{sec:7}: condition the normalization only on a modality whose quality is bimodal \emph{and} whose condition-wise impostor means differ by a substantial fraction of a standard deviation on DEV, and model continuous quality with the gate on globally normalized scores. Under this rule the Dataset A scenarios keep QCN, and the Dataset B scenarios use the gate on global Z-scores, which was the best variant in B4, matched the sum rule in B2 and was within 0.007 percentage points of the best variant in B1 and B3.
+
+
+\subsection{Sensitivity to Gate Regularization}\label{sec:6.2}
+
+
+The gate has one hyper-parameter, the L2 penalty $\lambda$ of (7), set to 0.01 in all experiments. Fig.~\ref{fig:l2} varies it over five orders of magnitude for the four scenarios where the gate is used. Without regularization ($\lambda$ = 0) the gate overfits in B3: the EER rises from 0.051\% to 0.066\%, above the fixed-weight level, and the spread of the per-comparison weights grows from 0.006 to 0.072. Strong regularization ($\lambda$ $\geq$ 0.1) shrinks the gate to an almost constant weight (s.d. $\leq$ 0.011 in A2, B3 and B4). In B4 the EER then returns to the fixed-weight level (1.580\% at $\lambda$ = 1 versus 1.582\% for OPT-W), which confirms that the B4 gain comes from comparison-specific weighting. In A2 and A4 the EER hardly changes with $\lambda$, because conditioned normalization carries the gain there. In B3 an almost constant gate still beats OPT-W, so part of the B3 gain comes from choosing the weight with the class-balanced logistic loss rather than with the EER grid search. Values between 1$0^{-3}$ and 1$0^{-2}$ are a safe default.
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{l2.png}
+\caption{Sensitivity of QAG-W to the gate regularization $\lambda$ (TEST, 30 repetitions, means). (a) EER relative to the best fixed weight (OPT-W); negative values are improvements. (b) Mean standard deviation of the per-comparison fingerprint weight. The shaded line marks the default $\lambda$ = 0.01.}\label{fig:l2}
+\end{figure*}
+
+
+\subsection{Amount of Development Data}\label{sec:6.3}
+
+
+The DEV halves of Section~\ref{sec:5} contain 20 (Dataset A) and 75 (Dataset B) subjects. Fig.~\ref{fig:devsize} trains every scheme on the first 4--20 or 8--75 of these subjects and always evaluates on the full TEST half. In Dataset A, QAG-W is the best scheme, or within 0.01 percentage points of the best, at every DEV size, even with four subjects (112 genuine DEV comparisons): 2.27\% versus 2.62\% for OPT-W in A2 (p = 0.004) and 5.68\% versus 6.25\% in A4 (p = 0.022). The quality effect in Dataset A is strong enough to be estimated from very few comparisons.
+
+
+Dataset B is different. With eight DEV subjects (120 genuine comparisons), QAG-W is clearly worse than the fixed weight in B3 (0.102\% vs. 0.054\%, p = 0.003) and worse than GMM-LR in B4 (1.910\% vs. 1.533\%, p < 0.001). Its advantage over OPT-W becomes significant only with 60 or more subjects in B4 (p = 0.039 at 60, p = 0.036 at 75) and only at the full 75 subjects in B3 (p = 0.014), i.e. with roughly 900--1,125 genuine DEV comparisons. GMM-LR is remarkably data-efficient in B4: its EER at eight subjects (1.533\%) is already close to the best result of any other scheme at 75 subjects (QAG-W, 1.528\%). Logistic regression and GMM-LR change least with the DEV size. The adaptive gain therefore has a data cost that grows as the quality effect becomes subtler.
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{devsize.png}
+\caption{TEST EER as a function of the number of DEV subjects used for training (mean $\pm$ standard error over 30 repetitions). The TEST half is the same as in Section~\ref{sec:5}. Dataset A: 4--20 DEV subjects (8 samples each); Dataset B: 8--75 DEV subjects (6 samples each).}\label{fig:devsize}
+\end{figure*}
+
+
+\subsection{Where the Gain Occurs: Quality-stratified Errors}\label{sec:6.4}
+
+
+To see which comparisons benefit, the TEST comparisons of every repetition were split into three strata by the DEV tertiles of pair quality, either the minimum face quality or the minimum minutia count, and the EER was computed within each stratum (Fig.~\ref{fig:strata}). In A2, QAG-W improves on OPT-W mainly in the medium and high face-quality strata (2.02\% vs. 2.44\%, p < 0.001; 0.89\% vs. 1.38\%, p < 0.001), and less in the low stratum (2.80\% vs. 2.97\%, p = 0.082). In A4 it improves all three minutia-count strata (low: 8.50\% vs. 9.43\%; high: 2.48\% vs. 3.18\%; p $\leq$ 0.015). In Dataset B the stratum-wise differences between the learned schemes are small; the sum rule is the scheme that fails, especially for low minutia counts in B3 and B4.
+
+
+The gain therefore does not come from rescuing the worst comparisons, which remain difficult for every scheme. It comes from comparisons of intermediate or good quality, whose evidence a global weight under-uses because the weight has to be set conservatively for the poor comparisons it is averaged with.
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{strata.png}
+\caption{TEST EER within quality strata (DEV tertiles of the pair's minimum face quality for A2 and of the minimum minutia count for A4, B3 and B4). Mean $\pm$ standard error over 30 repetitions.}\label{fig:strata}
+\end{figure*}
+
+
+\subsection{Transfer of Fusion Parameters Across Databases}\label{sec:6.5}
+
+
+Because the two datasets use the same recognizers, the fusion parameters estimated on one can be applied to the other without retraining. In this experiment every parameter (normalization statistics, quality thresholds and tertiles, weights and gate) was estimated on the DEV half of the source database and applied unchanged to the TEST half of the target database in the matching scenario. Table~\ref{tab:transfer} compares the transferred schemes with the same schemes trained in-domain.
+
+
+\begin{table*}[!t]
+\caption{Cross-database transfer of the fusion parameters: TEST EER (\%) on the target database, 30 repetitions, means. B1$\rightarrow$A1 and B3$\rightarrow$A3 give 0.00\% for every scheme and are omitted.}\label{tab:transfer}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.202\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.160\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.160\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.160\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.160\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.160\linewidth-2\tabcolsep\relax}}
+\hline
+Source $\rightarrow$ target & Sum rule (source Z) & OPT-W transferred & QAG-W transferred & OPT-W in-domain & QAG-W in-domain \\
+\hline
+A1 $\rightarrow$ B1 & 0.069 & 0.027 & 0.042 & 0.032 & 0.032 \\
+A2 $\rightarrow$ B2 & 0.622 & 0.964 & 0.994 & 0.630 & 0.673 \\
+A3 $\rightarrow$ B3 & 0.189 & 0.048 & 0.104 & 0.060 & 0.051 \\
+A4 $\rightarrow$ B4 & 1.759 & 1.852 & 2.497 & 1.582 & 1.528 \\
+\hline
+B2 $\rightarrow$ A2 & 2.69 & 2.75 & 2.53 & 2.36 & 2.05 \\
+B4 $\rightarrow$ A4 & 5.84 & 6.03 & 5.47 & 5.91 & 5.26 \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+Transfer from the larger and more diverse Dataset B works. Applied to A4, the gate trained on B4 gives 5.47\%, not significantly different from the in-domain QAG-W (5.26\%, p = 0.245) and better than both the transferred and the in-domain fixed weight (6.03\% and 5.91\%, p < 0.001 and p < 0.001). From B2 to A2 the transferred QAG-W loses against the in-domain QAG-W (2.53\% vs. 2.05\%) but still beats the transferred fixed weight (2.75\%, p = 0.004).
+
+
+The opposite direction fails. Trained on A4 and applied to B4, QAG-W reaches 2.497\%, worse than the in-domain QAG-W (1.528\%), the transferred fixed weight (1.852\%) and even the sum rule (1.759\%). The same happens from A3 to B3 (0.104\% vs. 0.048\% for the transferred fixed weight, p < 0.001). Dataset A has 20 DEV subjects, a single fingerprint sensor and face-quality thresholds tuned to small laboratory images; LFW qualities and multi-sensor minutia counts fall partly outside this range, and the gate extrapolates. Quality-aware fusion parameters should therefore be re-estimated on data from the target deployment. If that is impossible, they should be trained on the most diverse data available, and a fixed weight is the safer choice when the source covers a narrower quality range than the target.
+
+
+\subsection{Performance Across Operating Points}\label{sec:6.6}
+
+
+The EER summarizes a single operating point. Fig.~\ref{fig:det} shows detection error trade-off (DET) curves~\cite{martin1997} of the main schemes, computed from the TEST scores of all 30 repetitions pooled together. In A2, QAG-W has the lowest false rejection rate from FAR = 0.01\% to about 5\%, after which the learned schemes converge. In A4, QAG-W is lowest up to FAR $\approx$ 5\%, whereas GMM-LR is lower at larger FAR; this explains why QAG-W has the highest GAR at FAR = 0.1\% in A4 although its EER is not significantly different from that of GMM-LR. In B3 and B4, QAG-W, OPT-W and logistic regression nearly coincide, while the sum rule and GMM-LR deteriorate below FAR $\approx$ 0.05\%. For GMM-LR, part of this deterioration is an effect of pooling: its log-likelihood ratios are estimated separately in every repetition and are not calibrated to a common scale. Low-FAR operation, which matters most for access control, is thus where comparison-specific weighting is most useful.
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{det.png}
+\caption{DET curves of the main fusion schemes (normal-deviate axes), computed from the pooled TEST scores of 30 repetitions. Dashed lines: single modalities.}\label{fig:det}
+\end{figure*}
+
+
+\subsection{Computational Cost of the Fusion Stage}\label{sec:6.7}
+
+
+Table~\ref{tab:fcost} lists the training and inference costs of the fusion schemes in B4 (one repetition, 101,025 DEV and 101,025 TEST comparisons, vectorized NumPy and scikit-learn on one CPU core). QAG-W trains its gate in 0.40 s on top of the 1.35 s needed for its QCN-W initialization, and fuses one comparison in about 8.4 ns, roughly 29 times faster than GMM-LR. All fusion costs are negligible compared with minutiae matching (about 3 ms per comparison, Table~\ref{tab:cost}), so the choice between the schemes can be made on accuracy and robustness alone.
+
+
+\begin{table}[!t]
+\caption{Cost of the fusion stage in B4 (one CPU core; 101,025 DEV and 101,025 TEST comparisons; median of five runs).}\label{tab:fcost}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.535\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.222\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.244\linewidth-2\tabcolsep\relax}}
+\hline
+Scheme & Training (s) & Inference (ns / comparison) \\
+\hline
+Sum rule & --- & 0.4 \\
+OPT-W (grid of 101 weights) & 1.33 & 0.6 \\
+Logistic regression & 0.05 & 4.2 \\
+GMM-LR & 0.55 & 245.2 \\
+Quality-MLP & 0.22 & 87.8 \\
+QCN-W & 1.35 & 2.0 \\
+QAG-W (gate only; plus QCN-W initialization) & 0.40 & 8.4 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Choice of Score Normalization}\label{sec:6.8}
+
+
+Section~\ref{sec:5} used Z-score normalization for the static schemes. Table~\ref{tab:normx} repeats the main static schemes with min--max and tanh normalization~\cite{jain2005}; QAG-W brings its own normalization and is listed once. In Dataset A the normalization changes the static schemes by at most about 0.1 percentage points, and QAG-W stays best in A2 and A4 by a wide margin. In Dataset B the choice matters as much as the fusion rule. With tanh normalization the plain sum rule reaches 0.042\% in B3, lower than every Z-normalized scheme including QAG-W (0.051\%), and 1.560\% in B4, close to QAG-W (1.528\%). Because of the factor 0.01 in the tanh estimator, the mapping is practically linear over the observed score range, so it amounts to Z-normalization with genuine-score statistics. Dividing each modality by the spread of its genuine scores down-weights the partial-fingerprint scores, whose genuine distribution is wide, and thereby gives the sum rule an implicit weight close to the optimum. Logistic regression, in contrast, deteriorates with tanh normalization in B1 and B3. A fair comparison of fusion rules therefore has to include the normalization as a design variable, and a well-chosen normalization can make a simple rule competitive with quality-aware fusion.
+
+
+\begin{table*}[!t]
+\caption{TEST EER (\%) of the static schemes under three score normalizations (30 repetitions, means). QAG-W uses its own quality-conditioned normalization. Lowest value per column in bold.}\label{tab:normx}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.247\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.177\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}}
+\hline
+Scheme & Normalization & A2 & A4 & B2 & B3 & B4 \\
+\hline
+Sum rule & min--max & 2.73 & 5.78 & \textbf{0.616} & 0.078 & 1.645 \\
+ & Z-score & 2.82 & 5.81 & 0.619 & 0.133 & 1.804 \\
+ & tanh & 2.73 & 5.76 & 0.689 & \textbf{0.042} & 1.560 \\
+\hline
+EER-based weighting & min--max & 2.54 & 5.90 & 0.644 & 0.123 & 1.742 \\
+ & Z-score & 2.50 & 5.93 & 0.673 & 0.121 & 1.614 \\
+ & tanh & 2.56 & 5.84 & 0.635 & 0.126 & 2.003 \\
+\hline
+Logistic regression & min--max & 2.39 & 5.83 & 0.635 & 0.043 & 1.562 \\
+ & Z-score & 2.34 & 5.89 & 0.647 & 0.056 & 1.556 \\
+ & tanh & 2.38 & 5.82 & 0.695 & 0.097 & 1.641 \\
+\hline
+OPT-W & min--max & 2.36 & 5.89 & 0.631 & 0.060 & 1.574 \\
+ & Z-score & 2.36 & 5.91 & 0.630 & 0.060 & 1.582 \\
+ & tanh & 2.36 & 5.90 & 0.627 & 0.064 & 1.574 \\
+\hline
+\textbf{QAG-W} & conditioned Z & \textbf{2.05} & \textbf{5.26} & 0.673 & 0.051 & \textbf{1.528} \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\subsection{Closed-set Identification}\label{sec:6.9}
+
+
+Fig.~\ref{fig:scen} showed rank-1 identification rates for selected schemes. Table~\ref{tab:rank1} lists them for all fusion schemes in the four scenarios in which identification is not saturated (in B1 and B3 every learned scheme identifies 99.7--100\% of the probes). QAG-W has the highest mean rank-1 rate in all four. Its advantage over OPT-W is significant in A2 (p = 0.027), A4 (p = 0.001) and B4 (p = 0.015), but not in B2 (p = 0.347). This is consistent with the low-FAR advantage of Section~\ref{sec:6.6}: in identification the correct mate must out-score many impostors, so the upper tail of the impostor distribution matters most.
+
+
+\begin{table}[!t]
+\caption{Closed-set rank-1 identification rate (\%) on the TEST halves (30 repetitions, mean $\pm$ s.d.; Z-score normalization for the static schemes). Highest mean per column in bold.}\label{tab:rank1}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.335\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.166\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.166\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.166\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.166\linewidth-2\tabcolsep\relax}}
+\hline
+Scheme & A2 & A4 & B2 & B4 \\
+\hline
+Sum rule (w = 0.5) & 97.10 $\pm$ 1.75 & 93.07 $\pm$ 2.46 & 98.84 $\pm$ 0.79 & 96.73 $\pm$ 1.20 \\
+EER-based weighting & 98.05 $\pm$ 1.52 & 93.17 $\pm$ 2.52 & 98.65 $\pm$ 0.95 & 96.97 $\pm$ 1.05 \\
+Logistic regression & 98.21 $\pm$ 1.46 & 93.17 $\pm$ 2.45 & 98.87 $\pm$ 0.78 & 97.13 $\pm$ 1.02 \\
+GMM likelihood ratio & 98.31 $\pm$ 1.48 & 93.81 $\pm$ 2.50 & 98.43 $\pm$ 0.94 & 96.64 $\pm$ 1.26 \\
+Quality-aware MLP & 97.38 $\pm$ 1.98 & 93.00 $\pm$ 2.73 & 98.34 $\pm$ 0.82 & 96.40 $\pm$ 1.20 \\
+OPT-W (best fixed weight) & 98.19 $\pm$ 1.50 & 92.67 $\pm$ 2.63 & 98.77 $\pm$ 0.92 & 97.06 $\pm$ 1.15 \\
+QCN-W & 98.38 $\pm$ 1.48 & 93.88 $\pm$ 2.56 & 98.87 $\pm$ 0.83 & 97.34 $\pm$ 0.91 \\
+\textbf{QAG-W} & \textbf{98.57 $\pm$ 1.38} & \textbf{93.95 $\pm$ 2.49} & \textbf{98.88 $\pm$ 0.72} & \textbf{97.39 $\pm$ 0.86} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Learned Gate Coefficients}\label{sec:6.10}
+
+
+Because the gate is a logistic function of standardized quality, its coefficients can be read directly. Table~\ref{tab:theta} lists their means over the 30 repetitions together with the percentage of repetitions in which each coefficient was positive. Only the minutia-count coefficient has a consistent sign: it was positive in every repetition of A4 and B4 (means 0.27 and 0.16), so the fingerprint weight rises with the number of minutiae in the worse impression of the pair. The face-quality coefficients are smaller. In A2 the coefficient of the worse face quality is negative in 83\% of the repetitions, so the fingerprint weight rises when face quality falls, as expected; its magnitude is small because conditioned normalization already absorbs most of the face-quality effect. In the other scenarios the signs of the face-quality coefficients vary between repetitions. In B1 and B3 the gate is practically constant (standard deviation of the per-comparison weight 0.006 and 0.006), which agrees with the regularization results of Section~\ref{sec:6.2}. The gate therefore learns one robust rule, trust the fingerprint more when more of it was captured, and otherwise behaves like a fixed weight.
+
+
+\begin{table*}[!t]
+\caption{Learned gate coefficients of QAG-W on standardized quality (mean over 30 repetitions; in parentheses the percentage of repetitions with a positive coefficient), mean fingerprint weight on TEST and its mean per-comparison standard deviation.}\label{tab:theta}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.136\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.122\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.161\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.161\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.161\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.127\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}}
+\hline
+Scenario & $\theta_{0}$ & $\theta_{p,min}$ & $\theta_{f,min}$ & $\theta_{f,max}$ & Mean $w_{p}$ & s.d. of $w_{p}$ \\
+\hline
+A2 & $-$0.25 & +0.02 (67\%) & $-$0.07 (17\%) & $-$0.07 (17\%) & 0.439 & 0.040 \\
+A4 & $-$0.44 & +0.27 (100\%) & $-$0.02 (40\%) & $-$0.06 (27\%) & 0.398 & 0.069 \\
+B1 & $-$1.50 & $-$0.01 (30\%) & $-$0.02 (43\%) & +0.01 (67\%) & 0.193 & 0.006 \\
+B2 & $-$0.61 & $-$0.01 (47\%) & $-$0.01 (40\%) & $-$0.07 (23\%) & 0.354 & 0.029 \\
+B3 & $-$1.96 & +0.01 (53\%) & $-$0.02 (23\%) & $-$0.00 (40\%) & 0.178 & 0.006 \\
+B4 & $-$0.73 & +0.16 (100\%) & +0.04 (73\%) & $-$0.03 (20\%) & 0.326 & 0.042 \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\subsection{Consistency Across Repetitions}\label{sec:6.11}
+
+
+Means and p-values summarize 30 paired repetitions; Fig.~\ref{fig:paired} shows the paired differences themselves, relative to the mean EER of the baseline. Against the sum rule, QAG-W wins in most repetitions of A2, B3 and B4, and loses in most repetitions of B2. Against OPT-W, the median difference is negative in A2, A4, B3 and B4, but the spread is large in B3, where single genuine errors change the EER by a large relative amount. Against GMM-LR, the distribution is centred near zero in A4, B2 and B4, in line with the non-significant differences of Table~\ref{tab:sig}. No scheme dominates in every repetition, which is why the paired tests rather than the means alone should guide the choice.
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.95\textwidth]{paired.png}
+\caption{Per-repetition EER difference of QAG-W relative to the sum rule, OPT-W and GMM-LR, in percent of the baseline's mean EER (30 paired repetitions; boxes: quartiles; dots: repetitions). Negative values favour QAG-W. B1 is omitted because its EERs are a few hundredths of a percent; * marks scenarios with values clipped at $\pm$100\%.}\label{fig:paired}
+\end{figure*}
+
+
+\subsection{Summary of the Further Experiments}\label{sec:6.12}
+
+
+Table~\ref{tab:summary} collects the main findings of this section and their consequences for practice.
+
+
+\begin{table*}[!t]
+\caption{Summary of the further experiments.}\label{tab:summary}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.222\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.355\linewidth-2\tabcolsep\relax}}
+\hline
+Experiment & Main finding & Consequence \\
+\hline
+Ablation (6.1) & Conditioned normalization carries the gain in Dataset A; the gate on global Z-scores carries it in Dataset B & Condition the normalization only where the impostor scores shift between quality conditions \\
+Regularization (6.2) & $\lambda$ = 1$0^{-3}$--1$0^{-2}$ is a plateau; without regularization the gate overfits, with strong regularization it becomes a fixed weight & One hyper-parameter with a safe default \\
+DEV size (6.3) & $\approx$ 100 genuine DEV comparisons suffice in Dataset A, $\approx$ 900--1,125 are needed in Dataset B & Use GMM-LR or a fixed weight when development data are scarce \\
+Quality strata (6.4) & Gains arise in comparisons of medium and high quality & Adaptive weighting exploits good evidence rather than rescuing bad samples \\
+Transfer (6.5) & Parameters transfer from B to A, not from A to B & Re-estimate on target data, or train on the most diverse source \\
+DET curves (6.6) & Largest advantage at FAR $\leq$ 1\% & Most relevant for access control \\
+Cost (6.7) & Training < 2 s, inference $\approx$ 8 ns per comparison & No practical cost barrier \\
+Normalization (6.8) & With tanh normalization the sum rule rivals QAG-W in B3 and B4 & Treat the normalization as a design variable \\
+Identification (6.9) & QAG-W has the highest rank-1 rate in A2, A4, B2 and B4 & Gains carry over to identification \\
+Gate coefficients (6.10) & Only the minutia-count coefficient has a consistent (positive) sign & The gate learns one interpretable rule \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\section{Discussion}\label{sec:7}
+
+
+\subsection{Practical Guidance}\label{sec:7.1}
+
+
+The results of Sections 5 and 6 suggest the decision procedure in Table~\ref{tab:guide}, which uses quantities measurable on development data.
 
 
 \begin{table*}[!t]
@@ -453,45 +739,47 @@ Situation observed on DEV data & Recommended scheme & Evidence \\
 \hline
 Matchers comparably reliable, quality hardly varies & Sum rule after Z-score or tanh normalization & B2: sum rule best \\
 One matcher clearly more reliable on average & Learned static weight (OPT-W) or logistic regression & B1, B3, A2: 16--55\% gain over sum \\
-Degradation shifts one matcher's scores between comparisons (bimodal quality) & Quality-conditioned normalization (QCN-W/QAG-W) & A2, A4: 10--13\% over best fixed weight \\
+Bimodal quality whose conditions shift a matcher's impostor scores by about one s.d. or more & Quality-conditioned normalization (QCN-W/QAG-W) & A2, A4: 10--13\% over best fixed weight \\
 Captured fingerprint area varies strongly & Add the fingerprint quality gate (QAG-W) & B3, B4: 3--15\% over best fixed weight \\
+Quality varies continuously (e.g. minutia count) rather than bimodally & Gate on globally Z-normalized scores, without conditioned normalization & B2, B4: Table~\ref{tab:ablation} \\
 Joint score density well populated on DEV & GMM likelihood ratio is a strong alternative & A4, B4: not significantly different from QAG-W \\
+Only a few hundred genuine DEV comparisons and a subtle quality effect & GMM-LR, logistic regression or OPT-W & B3, B4: Fig.~\ref{fig:devsize} \\
+Fusion parameters must be reused on another database & Re-estimate on target DEV data; otherwise train on the most diverse source or keep a fixed weight & Table~\ref{tab:transfer} \\
 \hline
 \end{tabular}
 \end{table*}
 
 
-Quality-aware weighting should therefore not be adopted by default. It pays off when the degradation acts non-uniformly across comparisons \emph{and} the affected matcher's scores move enough to be confused with impostor evidence. Both conditions can be checked before deployment: the first with a bimodality test on DEV qualities, the second by comparing condition-wise impostor statistics. When neither holds, a simpler scheme is at least as good and has fewer parameters to estimate.
+Quality-aware weighting should therefore not be adopted by default. It pays off when the degradation acts non-uniformly across comparisons \emph{and} the affected matcher's scores move enough to be confused with impostor evidence. Both conditions can be checked before deployment: the first with a bimodality test on DEV qualities, the second by comparing condition-wise impostor statistics. When neither holds, a simpler scheme is at least as good and has fewer parameters to estimate. Section~\ref{sec:6} adds two practical conditions. The adaptive gain has a data cost: in Dataset B it became significant only with about 900 or more genuine DEV comparisons, whereas the strong quality effect of Dataset A was learnable from about one hundred. And learned quality-aware parameters are specific to the quality range they were trained on: they transferred from the diverse Dataset B to Dataset A, but not in the opposite direction.
 
 
-\subsection{Relation to Likelihood-ratio Fusion}\label{sec:6.2}
+\subsection{Relation to Likelihood-ratio Fusion}\label{sec:7.2}
 
 
-GMM-LR~\cite{nandakumar2008} was the strongest static baseline and was statistically indistinguishable from QAG-W in A4, B2 and B4. Density-based fusion can absorb part of the quality effect through the shape of the joint score distribution. QAG-W offers an interpretable weighted-sum form with four gate parameters and an inspectable weight per comparison. A quality-conditioned likelihood ratio, as in the Bayesian framework of~\cite{poh2012}, is a natural next step.
+GMM-LR~\cite{nandakumar2008} was the strongest static baseline and was statistically indistinguishable from QAG-W in A4, B2 and B4. Density-based fusion can absorb part of the quality effect through the shape of the joint score distribution. QAG-W offers an interpretable weighted-sum form with four gate parameters and an inspectable weight per comparison. GMM-LR was also the most data-efficient scheme in B4 (Fig.~\ref{fig:devsize}), whereas QAG-W had the advantage at low false acceptance rates (Fig.~\ref{fig:det}). A quality-conditioned likelihood ratio, as in the Bayesian framework of~\cite{poh2012}, could combine both properties and is a natural next step.
 
 
-\subsection{Limitations}\label{sec:6.3}
+\subsection{Limitations}\label{sec:7.3}
 
 \begin{itemize}
 \item The databases are chimeric. Face and fingerprint of different people are independent by construction, so correlations between traits in real users are not modelled.
 \item The low-resolution, mask and partial-fingerprint degradations are synthetic. In particular, the different behaviour of ArcFace on ORL and on LFW under nominally identical degradations shows that results depend on how degradations interact with image content. Validation on real masked, surveillance and latent data is needed.
 \item Error rates in B1 and B3 are a few hundredths of a percent. With 1,125 genuine TEST comparisons, one genuine error corresponds to about 0.09\% FRR, so differences at this level should be read through the paired tests, not the means alone.
 \item Dataset B uses a subset of LFW (identities with at least six images). Impostor comparisons between impressions from different fingerprint sensors are easier than same-sensor impostors, which slightly favours the fingerprint matcher.
-\item The face quality cues are hand-designed for the studied degradations. Learned quality estimators~\cite{meng2021,kim2022} and stronger fingerprint matchers~\cite{cappelli2010,engelsma2021} may change the balance between modalities.
+\item The transfer experiment involves only two databases and the same pair of recognizers. Transfer between different recognizers, sensors or quality estimators was not studied.
+\item The face quality cues are hand-designed for the studied degradations. Learned quality estimators~\cite{meng2021,kim2022,terhorst2020,boutros2023} and stronger fingerprint matchers~\cite{cappelli2010,engelsma2021} may change the balance between modalities.
 \end{itemize}
 
-\section{Conclusion}\label{sec:7}
+\section{Conclusion}\label{sec:8}
 
 
-We studied when quality-aware weighting improves score-level fusion of deep face (SCRFD and ArcFace) and fingerprint (FingerNet) recognizers. We used two chimeric databases, four acquisition scenarios each, fifteen fusion schemes and paired statistics over 30 repetitions. An optimized fixed weight corrects only the average reliability imbalance between matchers. Quality adaptation adds a significant gain when a degradation shifts one modality's scores between comparisons: low-resolution and masked ORL faces, and partial fingerprints. It does not help when the deep matcher stays robust, as ArcFace did on degraded LFW faces, where the sum rule was best. The reference scheme QAG-W reduced the EER of the sum rule from 2.82\% to 2.05\% and from 1.804\% to 1.528\% in the corresponding scenarios. It was never significantly worse than logistic regression or likelihood-ratio fusion, at negligible computational cost. Future work will validate the guidance on real multimodal data with natural degradations and replace hand-designed quality cues with learned estimators.
+We studied when quality-aware weighting improves score-level fusion of deep face (SCRFD and ArcFace) and fingerprint (FingerNet) recognizers. We used two chimeric databases, four acquisition scenarios each, fifteen fusion schemes and paired statistics over 30 repetitions. An optimized fixed weight corrects only the average reliability imbalance between matchers. Quality adaptation adds a significant gain when a degradation shifts one modality's scores between comparisons: low-resolution and masked ORL faces, and partial fingerprints. It does not help when the deep matcher stays robust, as ArcFace did on degraded LFW faces, where the sum rule was best. The reference scheme QAG-W reduced the EER of the sum rule from 2.82\% to 2.05\% and from 1.804\% to 1.528\% in the corresponding scenarios. It was never significantly worse than logistic regression or likelihood-ratio fusion, at negligible computational cost. Further experiments showed that conditioned normalization is useful only for bimodal quality, whereas the gate on globally normalized scores handles continuous quality such as the minutia count; that the adaptive gain needs about one hundred genuine development comparisons when the quality effect is strong and close to a thousand when it is subtle; that the gain arises mainly in comparisons of intermediate and good quality and at low false acceptance rates; and that learned quality-aware parameters transfer only from a more diverse to a less diverse database. Future work will validate the guidance on real multimodal data with natural degradations and replace hand-designed quality cues with learned estimators.
 
 
 
 \section*{Data and Code Availability}
-ORL, LFW and the FVC2000/2002/2004 databases are publicly available for research from their original providers. Only these previously collected public databases were used, and no new data were collected from human participants. All score matrices, per-repetition results and learned fusion parameters, together with the code for the matchers (including the NumPy implementation of FingerNet inference), the degradation models, the fusion schemes and the evaluation protocol, are publicly available at \url{https://github.com/css3617-lab/quality-aware-face-fingerprint-fusion}. The pre-trained InsightFace (SCRFD, ArcFace) and FingerNet weights are third-party models subject to their own licences.
+ORL, LFW and the FVC2000/2002/2004 databases are publicly available for research from their original providers. Only these previously collected public databases were used, and no new data were collected from human participants. All score matrices, per-repetition results and learned fusion parameters, together with the code for the matchers (including the NumPy implementation of FingerNet inference), the degradation models, the fusion schemes and the evaluation protocol, are publicly available on GitHub at \url{https://github.com/css3617-lab/quality-aware-face-fingerprint-fusion}; the version used in this paper (v1.0.0) is archived on Zenodo (DOI: 10.5281/zenodo.24768153, \url{https://doi.org/10.5281/zenodo.24768153}). The pre-trained InsightFace (SCRFD, ArcFace) and FingerNet weights are third-party models subject to their own licences.
 
-\section*{Acknowledgment}
-Portions of the experimental code and of the manuscript text were drafted with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all code, results and text and take full responsibility for them.
 
 \appendices\section{Classical Matchers}\label{app:classical}
 
@@ -524,9 +812,19 @@ QCN-W & 6.23 & 6.62 & 10.88 & 11.03 \\
 
 \bibitem{jain2004} A. K. Jain, A. Ross, and S. Prabhakar, ``An introduction to biometric recognition,'' \emph{IEEE Trans. Circuits Syst. Video Technol.}, vol.~14, no.~1, pp.~4--20, 2004.
 
+\bibitem{jain2016} A. K. Jain, K. Nandakumar, and A. Ross, ``50 years of biometric research: Accomplishments, challenges, and opportunities,'' \emph{Pattern Recognit. Lett.}, vol.~79, pp.~80--105, 2016.
+
 \bibitem{ross2003} A. Ross and A. Jain, ``Information fusion in biometrics,'' \emph{Pattern Recognit. Lett.}, vol.~24, no.~13, pp.~2115--2125, 2003.
 
 \bibitem{kittler1998} J. Kittler, M. Hatef, R. P. W. Duin, and J. Matas, ``On combining classifiers,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~20, no.~3, pp.~226--239, 1998.
+
+\bibitem{ross2006} A. Ross, K. Nandakumar, and A. K. Jain, Handbook of Multibiometrics. New York, NY, USA: Springer, 2006.
+
+\bibitem{dinca2017} L. M. Dinca and G. P. Hancke, ``The fall of one, the rise of many: A survey on multi-biometric fusion methods,'' \emph{IEEE Access}, vol.~5, pp.~6247--6289, 2017.
+
+\bibitem{fierrez2018} J. Fierrez, A. Morales, R. Vera-Rodriguez, and D. Camacho, ``Multiple classifiers in biometrics. Part 1: Fundamentals and review,'' \emph{Inf. Fusion}, vol.~44, pp.~57--64, 2018.
+
+\bibitem{singh2019} M. Singh, R. Singh, and A. Ross, ``A comprehensive overview of biometric fusion,'' \emph{Inf. Fusion}, vol.~52, pp.~187--205, 2019.
 
 \bibitem{snelick2005} R. Snelick, U. Uludag, A. Mink, M. Indovina, and A. Jain, ``Large-scale evaluation of multimodal biometric authentication using state-of-the-art systems,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~27, no.~3, pp.~450--455, 2005.
 
@@ -560,6 +858,14 @@ QCN-W & 6.23 & 6.62 & 10.88 & 11.03 \\
 
 \bibitem{grother2007} P. Grother and E. Tabassi, ``Performance of biometric quality measures,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~29, no.~4, pp.~531--543, 2007.
 
+\bibitem{alonso2007} F. Alonso-Fernandez, J. Fierrez, J. Ortega-Garcia, J. Gonzalez-Rodriguez, H. Fronthaler, K. Kollreider, and J. Bigun, ``A comparative study of fingerprint image-quality estimation methods,'' \emph{IEEE Trans. Inf. Forensics Security}, vol.~2, no.~4, pp.~734--743, 2007.
+
+\bibitem{schlett2022} T. Schlett, C. Rathgeb, O. Henniger, J. Galbally, J. Fierrez, and C. Busch, ``Face image quality assessment: A literature survey,'' \emph{ACM Comput. Surv.}, vol.~54, Art. no.~210, 2022.
+
+\bibitem{terhorst2020} P. Terhörst, J. N. Kolf, N. Damer, F. Kirchbuchner, and A. Kuijper, ``SER-FIQ: Unsupervised estimation of face image quality based on stochastic embedding robustness,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2020, pp.~5651--5660.
+
+\bibitem{boutros2023} F. Boutros, M. Fang, M. Klemt, B. Fu, and N. Damer, ``CR-FIQA: Face image quality assessment by learning sample relative classifiability,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2023, pp.~5836--5845.
+
 \bibitem{zhu2021} Z. Zhu, G. Huang, J. Deng, Y. Ye, J. Huang, X. Chen, \emph{et al.}, ``WebFace260M: A benchmark unveiling the power of million-scale deep face recognition,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2021, pp.~10492--10502.
 
 \bibitem{meng2021} Q. Meng, S. Zhao, Z. Huang, and F. Zhou, ``MagFace: A universal representation for face recognition and quality assessment,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2021, pp.~14225--14234.
@@ -576,7 +882,19 @@ QCN-W & 6.23 & 6.62 & 10.88 & 11.03 \\
 
 \bibitem{lindenberger2023} P. Lindenberger, P.-E. Sarlin, and M. Pollefeys, ``LightGlue: Local feature matching at light speed,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2023, pp.~17627--17638.
 
+\bibitem{iso19795} Information Technology—Biometric Performance Testing and Reporting—Part 1: Principles and Framework, ISO/IEC Standard 19795-1:2021, 2021.
+
+\bibitem{martin1997} A. Martin, G. Doddington, T. Kamm, M. Ordowski, and M. Przybocki, ``The DET curve in assessment of detection task performance,'' in \emph{Proc. 5th Eur. Conf. Speech Commun. Technol. (Eurospeech)}, 1997, pp.~1895--1898.
+
+\bibitem{wilcoxon1945} F. Wilcoxon, ``Individual comparisons by ranking methods,'' \emph{Biometrics Bull.}, vol.~1, no.~6, pp.~80--83, 1945.
+
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2, pp.~65--70, 1979.
+
 \bibitem{ashman1994} K. M. Ashman, C. M. Bird, and S. E. Zepf, ``Detecting bimodality in astronomical datasets,'' \emph{Astron. J.}, vol.~108, pp.~2348--2361, 1994.
+
+\bibitem{jacobs1991} R. A. Jacobs, M. I. Jordan, S. J. Nowlan, and G. E. Hinton, ``Adaptive mixtures of local experts,'' \emph{Neural Comput.}, vol.~3, no.~1, pp.~79--87, 1991.
+
+\bibitem{byrd1995} R. H. Byrd, P. Lu, J. Nocedal, and C. Zhu, ``A limited memory algorithm for bound constrained optimization,'' \emph{SIAM J. Sci. Comput.}, vol.~16, no.~5, pp.~1190--1208, 1995.
 
 \bibitem{samaria1994} F. S. Samaria and A. C. Harter, ``Parameterisation of a stochastic model for human face identification,'' in \emph{Proc. 2nd IEEE Workshop Appl. Comput. Vis. (WACV)}, 1994, pp.~138--142.
 
@@ -590,8 +908,6 @@ QCN-W & 6.23 & 6.62 & 10.88 & 11.03 \\
 
 \bibitem{maio2004} D. Maio, D. Maltoni, R. Cappelli, J. L. Wayman, and A. K. Jain, ``FVC2004: Third fingerprint verification competition,'' in \emph{Proc. Int. Conf. Biometric Authentication (ICBA)}, LNCS 3072, 2004, pp.~1--7.
 
-\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2, pp.~65--70, 1979.
-
 \bibitem{ahonen2006} T. Ahonen, A. Hadid, and M. Pietik\"{a}inen, ``Face description with local binary patterns: Application to face recognition,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~28, no.~12, pp.~2037--2041, 2006.
 
 \bibitem{hong1998} L. Hong, Y. Wan, and A. Jain, ``Fingerprint image enhancement: Algorithm and performance evaluation,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~20, no.~8, pp.~777--789, 1998.
@@ -599,11 +915,11 @@ QCN-W & 6.23 & 6.62 & 10.88 & 11.03 \\
 \end{thebibliography}
 
 
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{bio_cho.jpeg}}]{Seongsoo Cho} received the Ph.D. degree in electronic engineering from Kwangwoon University, Seoul, South Korea, in 2010, specializing in ICT convergence technology with a focus on image processing applications. He was a Research Professor with Kwangwoon University from 2013 to 2014, and subsequently held faculty positions with Mokpo National University (2014--2016), Soongsil University (2016--2023), and Shinhan University (2023--2024). Since 2025, he has been a Professor with Hansung University, Seoul. He also serves as the Representative of ICT-AES. His research interests include artificial intelligence and its applications, image processing and pattern recognition, optimization algorithms, computer and wireless sensor networks, digital content, ubiquitous computing, mobile robotics and control systems, IoT devices and systems, ICT convergence technologies, and computing security.
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{bio_cho.jpeg}}]{Seongsoo Cho} received his Ph.D. degree in electronic engineering from Kwangwoon University, South Korea, in 2010, specializing in ICT convergence technology with a focus on image processing applications. He served as a Research Professor at Kwangwoon University from 2013 to 2014 and subsequently held faculty positions at Mokpo National University (2014--2016), Soongsil University (2016--2023), and Shinhan University (2023--2024). Since 2025, he has been a Professor at Hansung University. He also serves as the Representative of ICT-AES. His research interests include artificial intelligence and its applications, image processing and pattern recognition, optimization algorithms, computer and wireless sensor networks, digital content, ubiquitous computing, mobile robotics and control systems, IoT devices and systems, ICT convergence technologies, and computing security.
 \end{IEEEbiography}
 
-\begin{IEEEbiographynophoto}{Joonik Kong} [Biography to be completed by the author: degrees, positions, and research interests. A photograph is required for IEEE Access; replace this block with an IEEEbiography block that includes the photo file.] He is with the Department of Computer Software, Induk University, Seoul, Republic of Korea.
-\end{IEEEbiographynophoto}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{bio_kong.jpeg}}]{Joon-Ik Kong} received his Ph.D. degree in electronic engineering from Korea University, Seoul, South Korea, in 2015, specializing in AIoT, embedded systems, and ICT convergence technologies. From 2016 to 2024, he served as a Principal Researcher at the Telecommunications Technology Association (TTA). Since 2024, he has been a Professor at Induk University, South Korea. His research interests include lightweight and efficient large language models (LLMs), retrieval-augmented generation (RAG), LLM-based agents, LLM-driven robot control, LLM security, and AI standardization and trustworthy AI.
+\end{IEEEbiography}
 
 
 \EOD
